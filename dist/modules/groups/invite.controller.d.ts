@@ -6,9 +6,10 @@ export declare class InviteController {
     listForMine(user: {
         id: string;
     }): Promise<{
-        id: string;
-        expiresAt: Date;
         group: {
+            host: {
+                name: string;
+            };
             id: string;
             potKobo: number;
             seats: number;
@@ -17,10 +18,9 @@ export declare class InviteController {
             endDate: Date;
             heldPercent: number;
             lateFreeKobo: number;
-            host: {
-                name: string;
-            };
         };
+        id: string;
+        expiresAt: Date;
     }[]>;
     accept(user: {
         id: string;

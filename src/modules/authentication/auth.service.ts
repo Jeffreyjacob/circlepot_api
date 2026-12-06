@@ -71,7 +71,7 @@ export class AuthService {
     } catch (error: any) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === "P20002"
+        error.code === "P2002"
       ) {
         throw new ConflictException(
           "An Account with this email already exists"
@@ -134,7 +134,7 @@ export class AuthService {
       message: "if an account exists for that email, we sent a reset link.",
     };
 
-    const user = await this.prisma.user.findUniqueOrThrow({ where: { email } });
+    const user = await this.prisma.user.findFirst({ where: { email } });
     if (!user) return reply;
 
     const now = Date.now();

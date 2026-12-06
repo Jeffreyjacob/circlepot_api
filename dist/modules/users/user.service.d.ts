@@ -3,10 +3,10 @@ export declare class UserService {
     private readonly prisma;
     constructor(prisma: PrismaService);
     getProfile(id: string): Promise<{
+        name: string;
         id: string;
         email: string;
-        name: string;
-        emailVerifiedAt: Date | null;
         createdAt: Date;
+        emailVerifiedAt: Date | null;
     }>;
 }

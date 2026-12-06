@@ -37,6 +37,7 @@ export declare const PaymentStatus: {
     readonly SUCCESS: "SUCCESS";
     readonly FAILED: "FAILED";
     readonly DUPLICATE: "DUPLICATE";
+    readonly PENDING: "PENDING";
 };
 export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus];
 export declare const WebhookStatus: {
@@ -66,6 +67,7 @@ export declare const LedgerType: {
     readonly HELD_APPIED: "HELD_APPIED";
     readonly SAVINGS_DEPOSIT: "SAVINGS_DEPOSIT";
     readonly SAVINGS_WITHDRAWAL: "SAVINGS_WITHDRAWAL";
+    readonly PAYOUT_REVERSED: "PAYOUT_REVERSED";
 };
 export type LedgerType = (typeof LedgerType)[keyof typeof LedgerType];
 export declare const SavingsStatus: {

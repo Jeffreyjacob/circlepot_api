@@ -26,6 +26,7 @@ const payout_module_1 = require("./modules/payout-accounts/payout.module");
 const payments_module_1 = require("./modules/payments/payments.module");
 const webhooks_module_1 = require("./modules/webhooks/webhooks.module");
 const cycles_module_1 = require("./modules/cycles/cycles.module");
+const payouts_module_1 = require("./modules/payouts/payouts.module");
 _a = (0, observe_1.createObserveModule)(), exports.ObserveModule = _a.ObserveModule, exports.ObserveInstrument = _a.ObserveInstrument;
 let AppModule = class AppModule {
 };
@@ -51,6 +52,7 @@ exports.AppModule = AppModule = __decorate([
             payments_module_1.PaymentsModule,
             webhooks_module_1.WebhooksModule,
             cycles_module_1.CyclesModule,
+            payouts_module_1.PayoutsModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],

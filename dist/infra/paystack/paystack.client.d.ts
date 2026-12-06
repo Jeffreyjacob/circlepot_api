@@ -26,6 +26,13 @@ export interface InitializedTransaction {
     access_code: string;
     reference: string;
 }
+export interface PaystackTransfer {
+    id: number;
+    status: string;
+    reference: string;
+    tranfer_code: string;
+    amount: number;
+}
 export declare class Paystackclient {
     private readonly baseUrl;
     private readonly secretKey;
@@ -47,4 +54,11 @@ export declare class Paystackclient {
         callbackUrl: string;
         metadata?: Record<string, unknown>;
     }): Promise<InitializedTransaction>;
+    initiateTransfer(input: {
+        amountKobo: number;
+        recipientCode: string;
+        reference: string;
+        reason: string;
+    }): Promise<PaystackTransfer>;
+    verifyTransfer(reference: string): Promise<PaystackTransfer | null>;
 }

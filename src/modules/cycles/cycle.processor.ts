@@ -1,7 +1,6 @@
 import { Processor, WorkerHost } from "@nestjs/bullmq";
 import { CYCLE_QUEUE } from "./cycles.constants";
 import { CycleEngineService } from "./cycle-engine.service";
-import { Job } from "bullmq";
 
 @Processor(CYCLE_QUEUE)
 export class CycleProcesser extends WorkerHost {

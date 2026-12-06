@@ -57,7 +57,11 @@ export class WebhooksService {
           payload: parsed as unknown as Prisma.InputJsonValue,
         },
       });
-      await this.enqueue(event.id);
+      await this.enqueue({
+        id: event.id,
+        status: event.status,
+        attempts: event.attempts,
+      });
       return { recieved: true };
     } catch (error: any) {
       if (
@@ -67,9 +71,13 @@ export class WebhooksService {
         const existing = await this.prisma.webhookEvent.findUnique({
           where: { eventkey },
         });
-        // if it was never finished (for example, Redis was down last time), put it in the tray again
-        if (existing && existing.status !== WebhookStatus.PROCESSED) {
-          await this.enqueue(existing.id);
+        // if it was never finished (for example, Redis was down last time), put it in the try again
+        if (existing && existing.status === WebhookStatus.RECIEVED) {
+          await this.enqueue({
+            id: existing.id,
+            status: existing.status,
+            attempts: existing.attempts,
+          });
         }
         return { received: true, duplicate: true };
       }
@@ -89,12 +97,19 @@ export class WebhooksService {
     return expected.length === given.length && timingSafeEqual(expected, given);
   }
 
-  private enqueue(webhookEventId: string) {
+  private enqueue(event: {
+    id: string;
+    status: WebhookStatus;
+    attempts: number;
+  }) {
     return this.queue.add(
       "process",
-      { webhookEventId },
+      { webhookEventId: event.id },
       {
-        jobId: webhookEventId,
+        jobId:
+          event.status === WebhookStatus.FAILED
+            ? `${event.id}_${event.attempts}`
+            : event.id,
         attempts: 8,
         backoff: { type: "exponential", delay: 10_000 },
         removeOnComplete: true,

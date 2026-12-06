@@ -6,6 +6,7 @@ import { PaymentConfirmationService } from "../payments/payment-confirmation.ser
 import { Job } from "bullmq";
 import { WebhookStatus } from "../../generated/prisma/enums";
 import { PayoutsService } from "../payouts/payout.service";
+import { WEBHOOK_QUEUE_ATTEMPT_COUNT } from "./sweeper/sweeper.constant";
 
 interface StoredPayload {
   data?: { reference?: unknown; transfer_code?: unknown };
@@ -28,7 +29,12 @@ export class WebhooksProcessor extends WorkerHost {
       where: { id: job.data.webhookEventId },
     });
 
-    if (!event || event.status === WebhookStatus.PROCESSED) return;
+    if (!event) {
+      this.logger.warn(`Webhook event ${job.data.webhookEventId} not found`);
+      return;
+    }
+
+    if (event.status === WebhookStatus.PROCESSED) return;
 
     await this.prisma.webhookEvent.update({
       where: { id: event.id },
@@ -45,13 +51,21 @@ export class WebhooksProcessor extends WorkerHost {
         data: { status: WebhookStatus.PROCESSED, processedAt: new Date() },
       });
     } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      const isLastTry = job.attemptsMade + 1 >= WEBHOOK_QUEUE_ATTEMPT_COUNT;
       await this.prisma.webhookEvent.update({
         where: { id: event.id },
-        data: {
-          status: WebhookStatus.FAILED,
-          error: error instanceof Error ? error.message : String(error),
-        },
+        data: isLastTry
+          ? { status: WebhookStatus.FAILED, error: message }
+          : { error: message },
       });
+
+      if (isLastTry) {
+        this.logger.error(
+          `Webhook ${event.id} (${event.eventType}) gave up after ${WEBHOOK_QUEUE_ATTEMPT_COUNT} tries: ${message}`
+        );
+      }
+
       throw error;
     }
   }

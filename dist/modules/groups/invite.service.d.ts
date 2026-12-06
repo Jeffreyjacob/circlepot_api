@@ -14,16 +14,17 @@ export declare class InviteService {
     listForHost(hostId: string, groupId: string): Promise<{
         id: string;
         email: string;
-        createdAt: Date;
         expiresAt: Date;
+        createdAt: Date;
         acceptedAt: Date | null;
         declinedAt: Date | null;
     }[]>;
     private emailOf;
     listMine(userId: string): Promise<{
-        id: string;
-        expiresAt: Date;
         group: {
+            host: {
+                name: string;
+            };
             id: string;
             potKobo: number;
             seats: number;
@@ -32,10 +33,9 @@ export declare class InviteService {
             endDate: Date;
             heldPercent: number;
             lateFreeKobo: number;
-            host: {
-                name: string;
-            };
         };
+        id: string;
+        expiresAt: Date;
     }[]>;
     accept(userId: string, inviteId: string): Promise<{
         groupId: string;

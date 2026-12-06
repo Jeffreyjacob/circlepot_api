@@ -119,6 +119,31 @@ let Paystackclient = Paystackclient_1 = class Paystackclient {
         });
         return res.data;
     }
+    async initiateTransfer(input) {
+        const res = await this.request("/transfer", {
+            method: "POST",
+            body: {
+                source: "balance",
+                amount: input.amountKobo,
+                recipient: input.recipientCode,
+                reference: input.reference,
+                reason: input.reason,
+                currency: "NGN",
+            },
+        });
+        return res.data;
+    }
+    async verifyTransfer(reference) {
+        try {
+            const res = await this.request(`/transfer/verify/${encodeURIComponent(reference)}`);
+            return res.data;
+        }
+        catch (error) {
+            if (error instanceof paystack_error_1.PaystackApiError && error.httpStatus === 404)
+                return null;
+            throw error;
+        }
+    }
 };
 exports.Paystackclient = Paystackclient;
 exports.Paystackclient = Paystackclient = Paystackclient_1 = __decorate([
