@@ -7,6 +7,7 @@ import {
   LedgerType,
   MemberStatus,
   PaymentStatus,
+  PayoutStatus,
   PayoutType,
   WebhookStatus,
 } from "../../generated/prisma/enums";
@@ -51,15 +52,16 @@ export class CycleEngineService {
     const dueSoon = await this.safely("installmentDueSoon", () =>
       this.dueSoonNotification(now)
     );
-    const requeued = await this.safely("requestStuckWebhook", () =>
-      this.requestStuckWebhooks(now)
+    const overDue = await this.safely("installmentOverDue", () =>
+      this.overDueNotification(now)
     );
+
     if (
-      started + overdue + funded + retried + dispatched + requeued + dueSoon >
+      started + overdue + funded + retried + dispatched + dueSoon + overDue >
       0
     ) {
       this.logger.log(
-        `tick: ${started} started, ${overdue} overdue, ${funded} funded, ${retried} retried, ${dispatched} dispatched, ${requeued} webhook(s) re-queued, ${dueSoon} dueSoonNotification`
+        `tick: ${started} started, ${overdue} overdue, ${funded} funded, ${retried} retried, ${dispatched} dispatched, ${dueSoon} dueSoonNotifications, ${overDue} overdueNotifications`
       );
     }
   }
@@ -255,7 +257,7 @@ export class CycleEngineService {
             payoutAccountId: account.id,
             amountKobo,
             heldKobo,
-            status: PaymentStatus.PENDING,
+            status: PayoutStatus.PENDING,
             reference: `po-${cycleId}`,
           },
         });
@@ -466,6 +468,93 @@ export class CycleEngineService {
           },
           data: {
             dueSoonReminderSentAt: null,
+          },
+        });
+        const reason = error instanceof Error ? error.message : String(error);
+        this.logger.error(reason);
+      }
+    }
+
+    return installments.length;
+  }
+
+  private async overDueNotification(now: Date) {
+    const installments = await this.prisma.installment.findMany({
+      where: {
+        membership: {
+          status: MemberStatus.ACCEPTED,
+          user: { emailVerifiedAt: { not: null } },
+        },
+        cycle: { group: { status: GroupStatus.ACTIVE } },
+        status: InstallmentStatus.OVERDUE,
+        paidAt: null,
+        overdueNoticeSentAt: null,
+      },
+      orderBy: { dueAt: "asc" },
+      take: 50,
+      select: {
+        id: true,
+        dueAt: true,
+        amountKobo: true,
+        lateFeeKobo: true,
+        membership: {
+          select: {
+            user: {
+              select: {
+                name: true,
+                email: true,
+              },
+            },
+          },
+        },
+        cycle: {
+          select: {
+            group: {
+              select: {
+                id: true,
+                name: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    for (const inst of installments) {
+      const claimed = await this.prisma.installment.updateMany({
+        where: {
+          id: inst.id,
+          status: InstallmentStatus.OVERDUE,
+          paidAt: null,
+          overdueNoticeSentAt: null,
+        },
+        data: {
+          overdueNoticeSentAt: new Date(),
+        },
+      });
+
+      if (claimed.count === 0) {
+        this.logger.log("email already sent");
+        continue;
+      }
+
+      try {
+        await this.mailQueue.enqueue({
+          template: "installment-overdue",
+          to: inst.membership.user.email,
+          name: inst.membership.user.name,
+          group: inst.cycle.group.name,
+          amountKobo: inst.amountKobo,
+          lateFeeKobo: inst.lateFeeKobo,
+          url: `${this.config.getOrThrow<string>("FRONTEND_URL")}/groups/${inst.cycle.group.id}`,
+        });
+      } catch (error: any) {
+        await this.prisma.installment.update({
+          where: {
+            id: inst.id,
+          },
+          data: {
+            overdueNoticeSentAt: null,
           },
         });
         const reason = error instanceof Error ? error.message : String(error);
