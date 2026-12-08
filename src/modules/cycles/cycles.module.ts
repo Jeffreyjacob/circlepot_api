@@ -7,12 +7,14 @@ import { CycleSchedulerService } from "./cycle-scheduler.service";
 import { CycleProcesser } from "./cycle.processor";
 import { WEBHOOK_QUEUE } from "../webhooks/webhooks.constants";
 import { PayoutsModule } from "../payouts/payouts.module";
+import { MailQueueService } from "../mail/mail.queue.service";
 
 @Module({
   imports: [
     DatabaseModue,
     BullModule.registerQueue({ name: CYCLE_QUEUE }, { name: WEBHOOK_QUEUE }),
     PayoutsModule,
+    MailQueueService,
   ],
   providers: [CycleEngineService, CycleSchedulerService, CycleProcesser],
   exports: [CycleEngineService],

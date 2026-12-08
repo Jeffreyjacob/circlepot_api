@@ -7,6 +7,8 @@ import { verifyEmailTemplate } from "./templates/verify-email.template";
 import { passwordChangedTemplate } from "./templates/password-changed.template";
 import { resetPasswordTemplate } from "./templates/reset-password";
 import { groupInviteTemplate } from "./templates/group-invite.template";
+import { installmentDueSoon } from "./templates/installment-dueSoon";
+import { installmentOverdue } from "./templates/installmentOverdue";
 
 @Processor(MAIL_QUEUE)
 export class MailProcessor extends WorkerHost {
@@ -30,6 +32,22 @@ export class MailProcessor extends WorkerHost {
         return resetPasswordTemplate({ name: data.name, url: data.url });
       case "group-invite":
         return groupInviteTemplate({ ...data });
+      case "installment-dueSoon":
+        return installmentDueSoon({
+          name: data.name,
+          dueAt: data.dueAt,
+          group: data.group,
+          amountKobo: data.amountKobo,
+          url: data.url,
+        });
+      case "installment-overdue":
+        return installmentOverdue({
+          name: data.name,
+          amountKobo: data.amountKobo,
+          group: data.group,
+          lateFeeKobo: data.lateFeeKobo,
+          url: data.url,
+        });
     }
   }
 }

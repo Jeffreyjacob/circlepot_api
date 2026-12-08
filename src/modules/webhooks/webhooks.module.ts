@@ -10,18 +10,24 @@ import { PayoutsModule } from "../payouts/payouts.module";
 import { WebhookSweeperProcessor } from "./sweeper/sweeper.processor";
 import { WebhookSweeperService } from "./sweeper/sweeper.service";
 import { WebhookSweeperSchedule } from "./sweeper/sweeper.scheduler";
+import { WEBHOOK_SWEEPER_QUEUE } from "./sweeper/sweeper.constant";
+import { WebhookQueueService } from "./webhook.queue";
 
 @Module({
   imports: [
     DatabaseModue,
     PaymentsModule,
-    BullModule.registerQueue({ name: WEBHOOK_QUEUE }),
+    BullModule.registerQueue(
+      { name: WEBHOOK_QUEUE },
+      { name: WEBHOOK_SWEEPER_QUEUE }
+    ),
     PayoutsModule,
   ],
   controllers: [WebhooksController],
   providers: [
     WebhooksService,
     WebhooksProcessor,
+    WebhookQueueService,
     WebhookSweeperService,
     WebhookSweeperProcessor,
     WebhookSweeperSchedule,

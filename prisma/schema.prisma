@@ -264,6 +264,8 @@ model Installment {
   dueAt        DateTime
   status       InstallmentStatus @default(PENDING)
   paidAt       DateTime?
+  dueSoonReminderSentAt   DateTime? 
+  overdueNoticeSentAt     DateTime?
   createdAt    DateTime          @default(now())
   updatedAt    DateTime          @updatedAt
 

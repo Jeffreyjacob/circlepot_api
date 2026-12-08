@@ -1,4 +1,4 @@
-import { Injectable, Logger } from "@nestjs/common";
+import { Injectable, Logger, NotFoundException } from "@nestjs/common";
 import { PrismaService } from "../../infra/database/database.service";
 import { Paystackclient } from "../../infra/paystack/paystack.client";
 import {
@@ -21,6 +21,8 @@ import {
 import { Prisma } from "../../generated/prisma/client";
 import { randomUUID } from "crypto";
 import { PaystackApiError } from "../../infra/paystack/paystack.error";
+import { getPayoutHistoryDto } from "./dto/payout.dto";
+import { count } from "console";
 
 export type TransferOutCome = "success" | "failed" | "reversed";
 export type ApplyResult =
@@ -402,5 +404,64 @@ export class PayoutsService {
       where: { groupId, userId, type: LedgerType.HELD_APPIED },
     });
     return (held._sum.heldKobo ?? 0) - (applied._sum.amountKobo ?? 0);
+  }
+
+  async getPayoutHistory(userId: string, dto: getPayoutHistoryDto) {
+    const page = dto.page ?? 1;
+    const limit = dto.limit ?? 15;
+
+    if (dto.groupId) {
+      const member = await this.prisma.membership.findFirst({
+        where: {
+          userId,
+          groupId: dto.groupId,
+          status: MemberStatus.ACCEPTED,
+        },
+        select: { id: true },
+      });
+      if (!member) throw new NotFoundException("Group not found");
+    }
+
+    const where: Prisma.PayoutWhereInput = {
+      membership: { userId },
+      ...(dto.status && { status: dto.status as PayoutStatus }),
+      ...(dto.groupId && { cycle: { groupId: dto.groupId } }),
+    };
+
+    const [row, total] = await Promise.all([
+      this.prisma.payout.findMany({
+        where,
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+        skip: (page - 1) * limit,
+        select: {
+          id: true,
+          type: true,
+          status: true,
+          amountKobo: true,
+          createdAt: true,
+          payoutAccount: {
+            select: { bankName: true, accountName: true, accountNumber: true },
+          },
+          cycle: {
+            select: {
+              number: true,
+              group: { select: { id: true, name: true } },
+            },
+          },
+        },
+      }),
+      this.prisma.payout.count({ where }),
+    ]);
+
+    const data = row.map(({ payoutAccount, ...payout }) => ({
+      ...payout,
+      payoutAccount: {
+        bankName: payoutAccount.bankName,
+        accountName: payoutAccount.accountName,
+        accountLast4: payoutAccount.accountNumber.slice(-4),
+      },
+    }));
+
+    return { data, page, limit, total, totalPages: Math.ceil(total / limit) };
   }
 }

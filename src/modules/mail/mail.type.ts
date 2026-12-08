@@ -11,4 +11,22 @@ export type MailJob =
       seats: number;
       frequency: string;
       url: string;
+    }
+  | {
+      template: "installment-dueSoon";
+      to: string;
+      name: string;
+      group: string;
+      amountKobo: number;
+      dueAt: string;
+      url: string;
+    }
+  | {
+      template: "installment-overdue";
+      to: string;
+      name: string;
+      group: string;
+      amountKobo: number;
+      lateFeeKobo: number;
+      url: string;
     };

@@ -16,6 +16,8 @@ import { InjectQueue } from "@nestjs/bullmq";
 import { WEBHOOK_QUEUE } from "../webhooks/webhooks.constants";
 import { Queue } from "bullmq";
 import { PayoutsService } from "../payouts/payout.service";
+import { MailQueueService } from "../mail/mail.queue.service";
+import { ConfigService } from "@nestjs/config";
 
 const HOUR_MS = 60 * 60 * 1000;
 const MINUTES_MS = 60 * 1000;
@@ -27,7 +29,9 @@ export class CycleEngineService {
   constructor(
     private readonly prisma: PrismaService,
     @InjectQueue(WEBHOOK_QUEUE) private readonly webhookQueue: Queue,
-    private readonly payouts: PayoutsService
+    private readonly payouts: PayoutsService,
+    private readonly mailQueue: MailQueueService,
+    private readonly config: ConfigService
   ) {}
 
   async tick(now: Date = new Date()) {
@@ -44,12 +48,18 @@ export class CycleEngineService {
     const dispatched = await this.safely("dispatchPayouts", () =>
       this.payouts.dispatchDue(now)
     );
+    const dueSoon = await this.safely("installmentDueSoon", () =>
+      this.dueSoonNotification(now)
+    );
     const requeued = await this.safely("requestStuckWebhook", () =>
       this.requestStuckWebhooks(now)
     );
-    if (started + overdue + funded + retried + dispatched + requeued > 0) {
+    if (
+      started + overdue + funded + retried + dispatched + requeued + dueSoon >
+      0
+    ) {
       this.logger.log(
-        `tick: ${started} started, ${overdue} overdue, ${funded} funded, ${retried} retried, ${dispatched} dispatched, ${requeued} webhook(s) re-queued`
+        `tick: ${started} started, ${overdue} overdue, ${funded} funded, ${retried} retried, ${dispatched} dispatched, ${requeued} webhook(s) re-queued, ${dueSoon} dueSoonNotification`
       );
     }
   }
@@ -373,5 +383,96 @@ export class CycleEngineService {
       );
     }
     return stuck.length;
+  }
+
+  private async dueSoonNotification(now: Date) {
+    const until = new Date(now.getTime() + 48 * 60 * 60 * 1000);
+
+    const installments = await this.prisma.installment.findMany({
+      where: {
+        membership: {
+          status: MemberStatus.ACCEPTED,
+          user: { emailVerifiedAt: { not: null } },
+        },
+        status: InstallmentStatus.PENDING,
+        paidAt: null,
+        dueAt: {
+          gt: now,
+          lte: until,
+        },
+        dueSoonReminderSentAt: null,
+      },
+      orderBy: { dueAt: "asc" },
+      take: 10,
+      select: {
+        id: true,
+        dueAt: true,
+        amountKobo: true,
+        membership: {
+          select: {
+            user: {
+              select: {
+                name: true,
+                email: true,
+              },
+            },
+          },
+        },
+        cycle: {
+          select: {
+            group: {
+              select: {
+                id: true,
+                name: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    for (const inst of installments) {
+      const claimed = await this.prisma.installment.updateMany({
+        where: {
+          id: inst.id,
+          status: InstallmentStatus.PENDING,
+          paidAt: null,
+          dueSoonReminderSentAt: null,
+        },
+        data: {
+          dueSoonReminderSentAt: new Date(),
+        },
+      });
+
+      if (claimed.count === 0) {
+        this.logger.log("email already sent");
+        continue;
+      }
+
+      try {
+        await this.mailQueue.enqueue({
+          template: "installment-dueSoon",
+          name: inst.membership.user.name,
+          to: inst.membership.user.email,
+          group: inst.cycle.group.name,
+          dueAt: inst.dueAt.toISOString(),
+          amountKobo: inst.amountKobo,
+          url: `${this.config.getOrThrow<string>("FRONTEND_URL")}/groups/${inst.cycle.group.id}`,
+        });
+      } catch (error: any) {
+        await this.prisma.installment.update({
+          where: {
+            id: inst.id,
+          },
+          data: {
+            dueSoonReminderSentAt: null,
+          },
+        });
+        const reason = error instanceof Error ? error.message : String(error);
+        this.logger.error(reason);
+      }
+    }
+
+    return installments.length;
   }
 }
