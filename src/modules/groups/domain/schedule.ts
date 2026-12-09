@@ -57,7 +57,7 @@ export function buildSchedule(input: ScheduleInput): Schedule {
     throw new ScheduleError("pout must be a postive whole number of kobo");
   }
 
-  if (!Number.isInteger(seats) || seats < 2 || seats > MAX_SEATS) {
+  if (!Number.isInteger(seats) || seats < 1 || seats > MAX_SEATS) {
     throw new ScheduleError("seat must be a positive integer");
   }
 
