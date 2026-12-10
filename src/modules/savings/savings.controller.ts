@@ -13,11 +13,15 @@ import { JwtAuthGuard } from "../../common/guards/jwt-auth.guard";
 import { CurrentUser } from "../../common/decorators/current-user.decorator";
 import { CreateSavingGoalDto } from "./dto/create-goal.dto";
 import { SavingListDto } from "./dto/list-goals.dto";
+import { SavingPaymentService } from "./savings-payments.service";
 
 @Controller("savings")
 @UseGuards(JwtAuthGuard)
 export class SavingController {
-  constructor(private readonly savingService: SavingService) {}
+  constructor(
+    private readonly savingService: SavingService,
+    private readonly savingPaymentService: SavingPaymentService
+  ) {}
 
   @Post()
   createSavingGoal(
@@ -41,5 +45,14 @@ export class SavingController {
     @Param("id", ParseUUIDPipe) id: string
   ) {
     return this.savingService.getSavingId(user.id, id);
+  }
+
+  @Post("")
+  initiate(
+    @CurrentUser() user: { id: string },
+    @Param("id", ParseUUIDPipe) id: string,
+    @Param("depositId", ParseUUIDPipe) depositId: string
+  ) {
+    return this.savingPaymentService.initiate(user.id, id, depositId);
   }
 }
