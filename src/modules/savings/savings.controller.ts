@@ -14,13 +14,16 @@ import { CurrentUser } from "../../common/decorators/current-user.decorator";
 import { CreateSavingGoalDto } from "./dto/create-goal.dto";
 import { SavingListDto } from "./dto/list-goals.dto";
 import { SavingPaymentService } from "./savings-payments.service";
+import { ReferenceParams } from "../payments/dto/reference.params";
+import { SavingPayoutServices } from "./savings-payout.service";
 
 @Controller("savings")
 @UseGuards(JwtAuthGuard)
 export class SavingController {
   constructor(
     private readonly savingService: SavingService,
-    private readonly savingPaymentService: SavingPaymentService
+    private readonly savingPaymentService: SavingPaymentService,
+    private readonly savingPayoutService: SavingPayoutServices
   ) {}
 
   @Post()
@@ -47,12 +50,25 @@ export class SavingController {
     return this.savingService.getSavingId(user.id, id);
   }
 
-  @Post("")
+  @Post("/initiate")
   initiate(
     @CurrentUser() user: { id: string },
     @Param("id", ParseUUIDPipe) id: string,
     @Param("depositId", ParseUUIDPipe) depositId: string
   ) {
     return this.savingPaymentService.initiate(user.id, id, depositId);
+  }
+
+  @Post(":reference/verify")
+  confirmReference(@Param() params: ReferenceParams) {
+    return this.savingPaymentService.confirmReference(params.reference);
+  }
+
+  @Post(":id/withdraw")
+  withdraw(
+    @CurrentUser() user: { id: string },
+    @Param("id", ParseUUIDPipe) id: string
+  ) {
+    return this.savingPayoutService.withdraw(user.id, id);
   }
 }

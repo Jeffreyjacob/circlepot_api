@@ -1,11 +1,13 @@
 import {
   ConflictException,
   Injectable,
+  Logger,
   NotFoundException,
 } from "@nestjs/common";
 import { PrismaService } from "../../infra/database/database.service";
 import {
   InstallmentStatus,
+  LedgerType,
   PaymentStatus,
   SavingsStatus,
 } from "../../generated/prisma/enums";
@@ -13,9 +15,18 @@ import { Paystackclient } from "../../infra/paystack/paystack.client";
 import { ConfigService } from "@nestjs/config";
 import { randomUUID } from "crypto";
 import { translate } from "../payout-accounts/payout-account.service";
+import { PaystackApiError } from "../../infra/paystack/paystack.error";
 
 const REUSE_WINDOW_MS = 25 * 60 * 1000;
 const IN_FLIGHT_MS = 30_000;
+export type ConfirmOutCome =
+  | "confirmed"
+  | "already_confirmed"
+  | "duplicate"
+  | "failed"
+  | "amount_mismatch"
+  | "not_paid_yet"
+  | "unknown_reference";
 
 type Reserved =
   | {
@@ -35,6 +46,7 @@ type Reserved =
 
 @Injectable()
 export class SavingPaymentService {
+  private readonly logger = new Logger(SavingPaymentService.name);
   constructor(
     private readonly prisma: PrismaService,
     private readonly paystack: Paystackclient,
@@ -187,5 +199,169 @@ export class SavingPaymentService {
         depositId,
       };
     });
+  }
+
+  async confirmReference(reference: string): Promise<ConfirmOutCome> {
+    let verified;
+    try {
+      verified = await this.paystack.verifyTransaction(reference);
+    } catch (error: any) {
+      if (error instanceof PaystackApiError && error.httpStatus === 404) {
+        return "unknown_reference";
+      }
+      throw error;
+    }
+
+    return this.prisma.$transaction(
+      async (tx): Promise<ConfirmOutCome> => {
+        const found = await tx.payment.findFirst({
+          where: {
+            reference,
+          },
+          include: {
+            savingsDeposit: {
+              select: {
+                goalId: true,
+              },
+            },
+          },
+        });
+
+        const goalId = found?.savingsDeposit?.goalId;
+        if (!found || goalId) return "unknown_reference";
+
+        const grouplocked = await tx.$queryRaw<
+          { id: string }[]
+        >`SELECT id FROM "SavingsGoal" WHERE id = ${goalId} FOR UPDATE`;
+
+        if (grouplocked.length === 0) return "unknown_reference";
+
+        const locked = await tx.$queryRaw<
+          {
+            id: string;
+          }[]
+        >` SELECT id FROM "Payment" WHERE reference = ${reference} FOR UPDATE`;
+
+        if (locked.length === 0) return "unknown_reference";
+
+        const payment = await tx.payment.findUniqueOrThrow({
+          where: { id: found.id },
+        });
+
+        if (
+          payment.status === PaymentStatus.SUCCESS ||
+          payment.status === PaymentStatus.DUPLICATE
+        ) {
+          return "already_confirmed";
+        }
+
+        if (verified.status !== "success") {
+          if (verified.status === "failed") {
+            await tx.payment.update({
+              where: { id: payment.id },
+              data: { status: PaymentStatus.FAILED },
+            });
+
+            return "failed";
+          }
+          return "not_paid_yet";
+        }
+
+        if (
+          verified.amount !== payment.amountKobo ||
+          verified.currency !== "NGN"
+        ) {
+          await tx.payment.update({
+            where: { id: payment.id },
+            data: { status: PaymentStatus.FAILED },
+          });
+          this.logger.error(
+            `Amount mismatch on ${reference}: expected ${payment.amountKobo},Paystack say ${verified.amount} ${verified.currency}`
+          );
+
+          return "amount_mismatch";
+        }
+
+        await tx.$queryRaw`SELECT id FROM "SavingsDeposit" WHERE id = ${payment.savingsDepositId} FOR UPDATE`;
+
+        const savingDeposit = await tx.savingsDeposit.findUniqueOrThrow({
+          where: { id: payment.savingsDepositId! },
+          include: {
+            goal: {
+              select: { id: true, user: { select: { id: true, email: true } } },
+            },
+          },
+        });
+
+        const now = new Date();
+
+        if (savingDeposit.status === InstallmentStatus.PAID) {
+          await tx.payment.update({
+            where: { id: payment.id },
+            data: {
+              status: PaymentStatus.DUPLICATE,
+              providerTransactionId: String(verified.id),
+              paidAt: now,
+            },
+          });
+
+          this.logger.warn(
+            `Duplicate payment ${reference} for saving deposit ${savingDeposit.id}: needs a refund`
+          );
+
+          return "duplicate";
+        }
+
+        await tx.payment.update({
+          where: { id: payment.id },
+          data: {
+            status: PaymentStatus.SUCCESS,
+            providerTransactionId: String(verified.id),
+            paidAt: now,
+          },
+        });
+
+        await tx.savingsDeposit.update({
+          where: { id: savingDeposit.id },
+          data: { status: InstallmentStatus.PAID, paidAt: now },
+        });
+
+        await tx.ledgerEntry.create({
+          data: {
+            idempotencyKey: `payment:${payment.id}:saving_deposit`,
+            savingsGoalId: savingDeposit.goal.id,
+            userId: savingDeposit.goal.user.id,
+            type: LedgerType.SAVINGS_DEPOSIT,
+            amountKobo: savingDeposit.amountKobo,
+            paymentId: payment.id,
+          },
+        });
+
+        const remaining = await tx.savingsDeposit.count({
+          where: {
+            goalId: savingDeposit.goal.id,
+            status: { not: InstallmentStatus.PAID },
+          },
+        });
+
+        if (remaining === 0) {
+          await tx.savingsGoal.updateMany({
+            where: {
+              id: savingDeposit.goal.id,
+              status: SavingsStatus.ACTIVE,
+            },
+            data: {
+              status: SavingsStatus.TARGET_REACHED,
+              targetReachedAt: now,
+            },
+          });
+        }
+
+        return "confirmed";
+      },
+      {
+        timeout: 15_000,
+      }
+    );
   }
 }
