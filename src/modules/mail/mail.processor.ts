@@ -9,6 +9,10 @@ import { resetPasswordTemplate } from "./templates/reset-password";
 import { groupInviteTemplate } from "./templates/group-invite.template";
 import { installmentDueSoon } from "./templates/installment-dueSoon";
 import { installmentOverdue } from "./templates/installmentOverdue";
+import {
+  depositDueSoon,
+  depositOverdue,
+} from "./templates/saving-deposit.template";
 
 @Processor(MAIL_QUEUE)
 export class MailProcessor extends WorkerHost {
@@ -46,6 +50,22 @@ export class MailProcessor extends WorkerHost {
           amountKobo: data.amountKobo,
           group: data.group,
           lateFeeKobo: data.lateFeeKobo,
+          url: data.url,
+        });
+      case "saving-deposit-dueSoon":
+        return depositDueSoon({
+          name: data.name,
+          amountKobo: data.amountKobo,
+          goal: data.goal,
+          dueAt: data.dueAt,
+          url: data.url,
+        });
+
+      case "saving-deposit-overdue":
+        return depositOverdue({
+          name: data.name,
+          amountKobo: data.amountKobo,
+          goal: data.goal,
           url: data.url,
         });
     }

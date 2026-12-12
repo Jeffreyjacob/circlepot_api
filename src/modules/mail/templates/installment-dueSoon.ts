@@ -4,7 +4,7 @@ import { escapeHtml } from "./layout";
 const GREEN = "#16a34a";
 const GREEN_BG = "#f0fdf4";
 
-function wrap(title: string, body: string, url: string, button: string) {
+export function wrap(title: string, body: string, url: string, button: string) {
   return `
   <div style="background:${GREEN_BG};padding:24px;font-family:Arial,sans-serif;">
     <div style="max-width:480px;margin:0 auto;background:#fff;border-radius:12px;padding:28px;">

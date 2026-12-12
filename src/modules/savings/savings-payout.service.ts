@@ -43,14 +43,17 @@ export class SavingPayoutServices {
           if (goal.status !== SavingsStatus.TARGET_REACHED)
             return { kind: "target_not_reached" };
 
-          const existing = await tx.payout.findUnique({
-            where: { reference },
+          const existing = await tx.payout.findFirst({
+            where: {
+              savingsGoalId: goal.id,
+              type: PayoutType.SAVING_WITHDRAWAL,
+            },
             select: { id: true, status: true, amountKobo: true },
           });
 
           if (existing) return { kind: "ok", payout: existing };
 
-          const payoutAccount = await tx.payoutAccount.findFirstOrThrow({
+          const payoutAccount = await tx.payoutAccount.findFirst({
             where: {
               userId,
               isDefault: true,
@@ -95,8 +98,8 @@ export class SavingPayoutServices {
       );
     } catch (error: any) {
       if (error?.code === "P2002") {
-        const existing = await this.prisma.payout.findUnique({
-          where: { reference },
+        const existing = await this.prisma.payout.findFirst({
+          where: { savingsGoalId: goalId, type: PayoutType.SAVING_WITHDRAWAL },
           select: { id: true, status: true, amountKobo: true },
         });
 

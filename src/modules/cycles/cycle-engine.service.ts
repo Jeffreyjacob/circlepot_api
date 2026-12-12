@@ -9,6 +9,7 @@ import {
   PaymentStatus,
   PayoutStatus,
   PayoutType,
+  SavingsStatus,
   WebhookStatus,
 } from "../../generated/prisma/enums";
 import { LATE_AFTER_HOURS } from "./cycles.constants";
@@ -19,6 +20,7 @@ import { Queue } from "bullmq";
 import { PayoutsService } from "../payouts/payout.service";
 import { MailQueueService } from "../mail/mail.queue.service";
 import { ConfigService } from "@nestjs/config";
+import { SavingReminderService } from "../savings/savings-reminders.service";
 
 const HOUR_MS = 60 * 60 * 1000;
 const MINUTES_MS = 60 * 1000;
@@ -32,7 +34,8 @@ export class CycleEngineService {
     @InjectQueue(WEBHOOK_QUEUE) private readonly webhookQueue: Queue,
     private readonly payouts: PayoutsService,
     private readonly mailQueue: MailQueueService,
-    private readonly config: ConfigService
+    private readonly config: ConfigService,
+    private readonly savingReminder: SavingReminderService
   ) {}
 
   async tick(now: Date = new Date()) {
@@ -49,19 +52,35 @@ export class CycleEngineService {
     const dispatched = await this.safely("dispatchPayouts", () =>
       this.payouts.dispatchDue(now)
     );
-    const dueSoon = await this.safely("installmentDueSoon", () =>
+    const installmentDueSoon = await this.safely("installmentDueSoon", () =>
       this.dueSoonNotification(now)
     );
-    const overDue = await this.safely("installmentOverDue", () =>
+    const installmentOverDue = await this.safely("installmentOverDue", () =>
       this.overDueNotification(now)
     );
 
+    const savingDepositDueSoon = await this.safely("installmentOverDue", () =>
+      this.savingReminder.dueSoonNotification(now)
+    );
+
+    const savingDepositOverdue = await this.safely("installmentOverDue", () =>
+      this.savingReminder.overDueNotification(now)
+    );
+
     if (
-      started + overdue + funded + retried + dispatched + dueSoon + overDue >
+      started +
+        overdue +
+        funded +
+        retried +
+        dispatched +
+        installmentDueSoon +
+        savingDepositDueSoon +
+        savingDepositOverdue +
+        installmentOverDue >
       0
     ) {
       this.logger.log(
-        `tick: ${started} started, ${overdue} overdue, ${funded} funded, ${retried} retried, ${dispatched} dispatched, ${dueSoon} dueSoonNotifications, ${overDue} overdueNotifications`
+        `tick: ${started} started, ${overdue} overdue, ${funded} funded, ${retried} retried, ${dispatched} dispatched, ${installmentOverDue} dueSoonNotifications, ${installmentOverDue} overdueNotifications, ${savingDepositDueSoon} savingDepositDueSoon, ${savingDepositOverdue} savingDepositOverDue`
       );
     }
   }
@@ -115,6 +134,26 @@ export class CycleEngineService {
           lateFeeKobo: group.lateFreeKobo,
         },
       });
+      total += result.count;
+    }
+
+    const savingGoals = await this.prisma.savingsGoal.findMany({
+      where: { status: SavingsStatus.ACTIVE },
+      select: { id: true },
+    });
+
+    for (const goal of savingGoals) {
+      const result = await this.prisma.savingsDeposit.updateMany({
+        where: {
+          status: InstallmentStatus.PENDING,
+          dueAt: { lte: cutOff },
+          goalId: goal.id,
+        },
+        data: {
+          status: InstallmentStatus.OVERDUE,
+        },
+      });
+
       total += result.count;
     }
 

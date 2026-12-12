@@ -17,6 +17,7 @@ import {
   PaymentStatus,
   PayoutStatus,
   PayoutType,
+  SavingsStatus,
 } from "../../generated/prisma/enums";
 import { Prisma } from "../../generated/prisma/client";
 import { randomUUID } from "crypto";
@@ -222,6 +223,26 @@ export class PayoutsService {
   ): Promise<ApplyResult> {
     return this.prisma.$transaction(
       async (tx) => {
+        const found = await tx.payout.findFirst({
+          where: {
+            reference,
+          },
+          select: {
+            id: true,
+            savingsGoalId: true,
+          },
+        });
+
+        if (!found) return "unknown_reference";
+
+        if (found.savingsGoalId) {
+          const savingLocked = await tx.$queryRaw<
+            { id: string }[]
+          >`SELECT id FROM "SavingsGoal" WHERE id = ${found.savingsGoalId} FOR UPDATE`;
+
+          if (savingLocked.length === 0) return "unknown_reference";
+        }
+
         const locked = await tx.$queryRaw<
           { id: string }[]
         >`SELECT id FROM "Payout" WHERE reference = ${reference} FOR UPDATE`;
@@ -233,8 +254,96 @@ export class PayoutsService {
           include: {
             cycle: { include: { group: true } },
             membership: { select: { userId: true } },
+            savingsGoal: {
+              select: {
+                userId: true,
+              },
+            },
           },
         });
+
+        if (payout.savingsGoalId) {
+          const userId = payout.savingsGoal?.userId!;
+          if (outcome === "success") {
+            if (payout.status === PayoutStatus.SUCCESS)
+              return "already_applied";
+
+            await tx.payout.update({
+              where: {
+                id: payout.id,
+              },
+              data: {
+                status: PayoutStatus.SUCCESS,
+                providerTransferCode:
+                  transferCode ?? payout.providerTransferCode,
+                failureReason: null,
+              },
+            });
+
+            await tx.ledgerEntry.create({
+              data: {
+                savingsGoalId: payout.savingsGoalId,
+                payoutId: payout.id,
+                idempotencyKey: `payout:${payout.id}:saving_paid`,
+                userId,
+                type: LedgerType.PAYOUT,
+                amountKobo: payout.amountKobo,
+              },
+            });
+
+            await tx.savingsGoal.updateMany({
+              where: {
+                id: payout.savingsGoalId,
+                status: SavingsStatus.TARGET_REACHED,
+              },
+              data: {
+                status: SavingsStatus.COMPLETED,
+                completedAt: new Date(),
+              },
+            });
+
+            return "applied";
+          }
+
+          const wasPaid = payout.status === PaymentStatus.SUCCESS;
+          if (payout.status === PayoutStatus.FAILED && !wasPaid)
+            return "already_applied";
+
+          await tx.payout.update({
+            where: { id: payout.id },
+            data: { status: PayoutStatus.FAILED, failureReason: outcome },
+          });
+
+          if (wasPaid) {
+            await tx.ledgerEntry.create({
+              data: {
+                idempotencyKey: `payout:${payout.id}:savings_reversed`,
+                savingsGoalId: payout.savingsGoalId,
+                payoutId: payout.id,
+                userId,
+                type: LedgerType.PAYOUT_REVERSED,
+                amountKobo: payout.amountKobo,
+              },
+            });
+
+            await tx.savingsGoal.updateMany({
+              where: {
+                id: payout.savingsGoalId,
+                status: SavingsStatus.COMPLETED,
+              },
+              data: {
+                status: SavingsStatus.TARGET_REACHED,
+                completedAt: null,
+              },
+            });
+
+            this.logger.error(
+              `savings payout ${payout.id} was reversed after success: needs manual review`
+            );
+          }
+
+          return "applied";
+        }
 
         if (!payout.cycle || !payout.membership) return "unknown_reference";
 
@@ -292,7 +401,7 @@ export class PayoutsService {
               userId,
               type: LedgerType.PAYOUT_REVERSED,
               amountKobo: payout.amountKobo,
-              paymentId: payout.id,
+              payoutId: payout.id,
             },
           });
 

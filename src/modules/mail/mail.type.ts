@@ -29,4 +29,21 @@ export type MailJob =
       amountKobo: number;
       lateFeeKobo: number;
       url: string;
+    }
+  | {
+      template: "saving-deposit-dueSoon";
+      to: string;
+      name: string;
+      goal: string;
+      amountKobo: number;
+      dueAt: string;
+      url: string;
+    }
+  | {
+      template: "saving-deposit-overdue";
+      to: string;
+      name: string;
+      goal: string;
+      amountKobo: number;
+      url: string;
     };

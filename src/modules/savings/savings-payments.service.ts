@@ -228,7 +228,7 @@ export class SavingPaymentService {
         });
 
         const goalId = found?.savingsDeposit?.goalId;
-        if (!found || goalId) return "unknown_reference";
+        if (!found || !goalId) return "unknown_reference";
 
         const grouplocked = await tx.$queryRaw<
           { id: string }[]

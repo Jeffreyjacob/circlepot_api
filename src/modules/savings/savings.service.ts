@@ -25,7 +25,7 @@ export class SavingService {
 
   private progressPercent(paidKobo: number, targetKobo: number) {
     return targetKobo > 0
-      ? Math.min(100, Math.floor(paidKobo * 100) / targetKobo)
+      ? Math.min(100, Math.floor((paidKobo * 100) / targetKobo))
       : 0;
   }
 
