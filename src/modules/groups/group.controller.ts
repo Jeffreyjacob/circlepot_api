@@ -20,7 +20,10 @@ import { InviteService } from "./invite.service";
 import { Throttle } from "@nestjs/throttler";
 import { SetOrderDto } from "./dto/set-order.dto";
 import { GroupLifeCycleService } from "./group-lifecycle.service";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 
+@ApiTags("groups")
+@ApiBearerAuth()
 @Controller("groups")
 @UseGuards(JwtAuthGuard)
 export class GroupController {

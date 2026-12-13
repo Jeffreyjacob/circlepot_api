@@ -159,7 +159,7 @@ export type LedgerEntryWhereInput = {
     createdAt?: Prisma.DateTimeFilter<"LedgerEntry"> | Date | string;
     group?: Prisma.XOR<Prisma.GroupNullableScalarRelationFilter, Prisma.GroupWhereInput> | null;
     user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
-    savingGoal?: Prisma.XOR<Prisma.SavingsGoalNullableScalarRelationFilter, Prisma.SavingsGoalWhereInput> | null;
+    savingsGoal?: Prisma.XOR<Prisma.SavingsGoalNullableScalarRelationFilter, Prisma.SavingsGoalWhereInput> | null;
 };
 export type LedgerEntryOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
@@ -174,7 +174,7 @@ export type LedgerEntryOrderByWithRelationInput = {
     createdAt?: Prisma.SortOrder;
     group?: Prisma.GroupOrderByWithRelationInput;
     user?: Prisma.UserOrderByWithRelationInput;
-    savingGoal?: Prisma.SavingsGoalOrderByWithRelationInput;
+    savingsGoal?: Prisma.SavingsGoalOrderByWithRelationInput;
 };
 export type LedgerEntryWhereUniqueInput = Prisma.AtLeast<{
     id?: string;
@@ -192,7 +192,7 @@ export type LedgerEntryWhereUniqueInput = Prisma.AtLeast<{
     createdAt?: Prisma.DateTimeFilter<"LedgerEntry"> | Date | string;
     group?: Prisma.XOR<Prisma.GroupNullableScalarRelationFilter, Prisma.GroupWhereInput> | null;
     user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
-    savingGoal?: Prisma.XOR<Prisma.SavingsGoalNullableScalarRelationFilter, Prisma.SavingsGoalWhereInput> | null;
+    savingsGoal?: Prisma.XOR<Prisma.SavingsGoalNullableScalarRelationFilter, Prisma.SavingsGoalWhereInput> | null;
 }, "id" | "idempotencyKey">;
 export type LedgerEntryOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
@@ -236,7 +236,7 @@ export type LedgerEntryCreateInput = {
     createdAt?: Date | string;
     group?: Prisma.GroupCreateNestedOneWithoutLedgerEntryInput;
     user: Prisma.UserCreateNestedOneWithoutLedgerEntryInput;
-    savingGoal?: Prisma.SavingsGoalCreateNestedOneWithoutLedgerEntriesInput;
+    savingsGoal?: Prisma.SavingsGoalCreateNestedOneWithoutLedgerEntriesInput;
 };
 export type LedgerEntryUncheckedCreateInput = {
     id?: string;
@@ -260,7 +260,7 @@ export type LedgerEntryUpdateInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     group?: Prisma.GroupUpdateOneWithoutLedgerEntryNestedInput;
     user?: Prisma.UserUpdateOneRequiredWithoutLedgerEntryNestedInput;
-    savingGoal?: Prisma.SavingsGoalUpdateOneWithoutLedgerEntriesNestedInput;
+    savingsGoal?: Prisma.SavingsGoalUpdateOneWithoutLedgerEntriesNestedInput;
 };
 export type LedgerEntryUncheckedUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -436,42 +436,42 @@ export type LedgerEntryUncheckedUpdateManyWithoutGroupNestedInput = {
 export type EnumLedgerTypeFieldUpdateOperationsInput = {
     set?: $Enums.LedgerType;
 };
-export type LedgerEntryCreateNestedManyWithoutSavingGoalInput = {
-    create?: Prisma.XOR<Prisma.LedgerEntryCreateWithoutSavingGoalInput, Prisma.LedgerEntryUncheckedCreateWithoutSavingGoalInput> | Prisma.LedgerEntryCreateWithoutSavingGoalInput[] | Prisma.LedgerEntryUncheckedCreateWithoutSavingGoalInput[];
-    connectOrCreate?: Prisma.LedgerEntryCreateOrConnectWithoutSavingGoalInput | Prisma.LedgerEntryCreateOrConnectWithoutSavingGoalInput[];
-    createMany?: Prisma.LedgerEntryCreateManySavingGoalInputEnvelope;
+export type LedgerEntryCreateNestedManyWithoutSavingsGoalInput = {
+    create?: Prisma.XOR<Prisma.LedgerEntryCreateWithoutSavingsGoalInput, Prisma.LedgerEntryUncheckedCreateWithoutSavingsGoalInput> | Prisma.LedgerEntryCreateWithoutSavingsGoalInput[] | Prisma.LedgerEntryUncheckedCreateWithoutSavingsGoalInput[];
+    connectOrCreate?: Prisma.LedgerEntryCreateOrConnectWithoutSavingsGoalInput | Prisma.LedgerEntryCreateOrConnectWithoutSavingsGoalInput[];
+    createMany?: Prisma.LedgerEntryCreateManySavingsGoalInputEnvelope;
     connect?: Prisma.LedgerEntryWhereUniqueInput | Prisma.LedgerEntryWhereUniqueInput[];
 };
-export type LedgerEntryUncheckedCreateNestedManyWithoutSavingGoalInput = {
-    create?: Prisma.XOR<Prisma.LedgerEntryCreateWithoutSavingGoalInput, Prisma.LedgerEntryUncheckedCreateWithoutSavingGoalInput> | Prisma.LedgerEntryCreateWithoutSavingGoalInput[] | Prisma.LedgerEntryUncheckedCreateWithoutSavingGoalInput[];
-    connectOrCreate?: Prisma.LedgerEntryCreateOrConnectWithoutSavingGoalInput | Prisma.LedgerEntryCreateOrConnectWithoutSavingGoalInput[];
-    createMany?: Prisma.LedgerEntryCreateManySavingGoalInputEnvelope;
+export type LedgerEntryUncheckedCreateNestedManyWithoutSavingsGoalInput = {
+    create?: Prisma.XOR<Prisma.LedgerEntryCreateWithoutSavingsGoalInput, Prisma.LedgerEntryUncheckedCreateWithoutSavingsGoalInput> | Prisma.LedgerEntryCreateWithoutSavingsGoalInput[] | Prisma.LedgerEntryUncheckedCreateWithoutSavingsGoalInput[];
+    connectOrCreate?: Prisma.LedgerEntryCreateOrConnectWithoutSavingsGoalInput | Prisma.LedgerEntryCreateOrConnectWithoutSavingsGoalInput[];
+    createMany?: Prisma.LedgerEntryCreateManySavingsGoalInputEnvelope;
     connect?: Prisma.LedgerEntryWhereUniqueInput | Prisma.LedgerEntryWhereUniqueInput[];
 };
-export type LedgerEntryUpdateManyWithoutSavingGoalNestedInput = {
-    create?: Prisma.XOR<Prisma.LedgerEntryCreateWithoutSavingGoalInput, Prisma.LedgerEntryUncheckedCreateWithoutSavingGoalInput> | Prisma.LedgerEntryCreateWithoutSavingGoalInput[] | Prisma.LedgerEntryUncheckedCreateWithoutSavingGoalInput[];
-    connectOrCreate?: Prisma.LedgerEntryCreateOrConnectWithoutSavingGoalInput | Prisma.LedgerEntryCreateOrConnectWithoutSavingGoalInput[];
-    upsert?: Prisma.LedgerEntryUpsertWithWhereUniqueWithoutSavingGoalInput | Prisma.LedgerEntryUpsertWithWhereUniqueWithoutSavingGoalInput[];
-    createMany?: Prisma.LedgerEntryCreateManySavingGoalInputEnvelope;
+export type LedgerEntryUpdateManyWithoutSavingsGoalNestedInput = {
+    create?: Prisma.XOR<Prisma.LedgerEntryCreateWithoutSavingsGoalInput, Prisma.LedgerEntryUncheckedCreateWithoutSavingsGoalInput> | Prisma.LedgerEntryCreateWithoutSavingsGoalInput[] | Prisma.LedgerEntryUncheckedCreateWithoutSavingsGoalInput[];
+    connectOrCreate?: Prisma.LedgerEntryCreateOrConnectWithoutSavingsGoalInput | Prisma.LedgerEntryCreateOrConnectWithoutSavingsGoalInput[];
+    upsert?: Prisma.LedgerEntryUpsertWithWhereUniqueWithoutSavingsGoalInput | Prisma.LedgerEntryUpsertWithWhereUniqueWithoutSavingsGoalInput[];
+    createMany?: Prisma.LedgerEntryCreateManySavingsGoalInputEnvelope;
     set?: Prisma.LedgerEntryWhereUniqueInput | Prisma.LedgerEntryWhereUniqueInput[];
     disconnect?: Prisma.LedgerEntryWhereUniqueInput | Prisma.LedgerEntryWhereUniqueInput[];
     delete?: Prisma.LedgerEntryWhereUniqueInput | Prisma.LedgerEntryWhereUniqueInput[];
     connect?: Prisma.LedgerEntryWhereUniqueInput | Prisma.LedgerEntryWhereUniqueInput[];
-    update?: Prisma.LedgerEntryUpdateWithWhereUniqueWithoutSavingGoalInput | Prisma.LedgerEntryUpdateWithWhereUniqueWithoutSavingGoalInput[];
-    updateMany?: Prisma.LedgerEntryUpdateManyWithWhereWithoutSavingGoalInput | Prisma.LedgerEntryUpdateManyWithWhereWithoutSavingGoalInput[];
+    update?: Prisma.LedgerEntryUpdateWithWhereUniqueWithoutSavingsGoalInput | Prisma.LedgerEntryUpdateWithWhereUniqueWithoutSavingsGoalInput[];
+    updateMany?: Prisma.LedgerEntryUpdateManyWithWhereWithoutSavingsGoalInput | Prisma.LedgerEntryUpdateManyWithWhereWithoutSavingsGoalInput[];
     deleteMany?: Prisma.LedgerEntryScalarWhereInput | Prisma.LedgerEntryScalarWhereInput[];
 };
-export type LedgerEntryUncheckedUpdateManyWithoutSavingGoalNestedInput = {
-    create?: Prisma.XOR<Prisma.LedgerEntryCreateWithoutSavingGoalInput, Prisma.LedgerEntryUncheckedCreateWithoutSavingGoalInput> | Prisma.LedgerEntryCreateWithoutSavingGoalInput[] | Prisma.LedgerEntryUncheckedCreateWithoutSavingGoalInput[];
-    connectOrCreate?: Prisma.LedgerEntryCreateOrConnectWithoutSavingGoalInput | Prisma.LedgerEntryCreateOrConnectWithoutSavingGoalInput[];
-    upsert?: Prisma.LedgerEntryUpsertWithWhereUniqueWithoutSavingGoalInput | Prisma.LedgerEntryUpsertWithWhereUniqueWithoutSavingGoalInput[];
-    createMany?: Prisma.LedgerEntryCreateManySavingGoalInputEnvelope;
+export type LedgerEntryUncheckedUpdateManyWithoutSavingsGoalNestedInput = {
+    create?: Prisma.XOR<Prisma.LedgerEntryCreateWithoutSavingsGoalInput, Prisma.LedgerEntryUncheckedCreateWithoutSavingsGoalInput> | Prisma.LedgerEntryCreateWithoutSavingsGoalInput[] | Prisma.LedgerEntryUncheckedCreateWithoutSavingsGoalInput[];
+    connectOrCreate?: Prisma.LedgerEntryCreateOrConnectWithoutSavingsGoalInput | Prisma.LedgerEntryCreateOrConnectWithoutSavingsGoalInput[];
+    upsert?: Prisma.LedgerEntryUpsertWithWhereUniqueWithoutSavingsGoalInput | Prisma.LedgerEntryUpsertWithWhereUniqueWithoutSavingsGoalInput[];
+    createMany?: Prisma.LedgerEntryCreateManySavingsGoalInputEnvelope;
     set?: Prisma.LedgerEntryWhereUniqueInput | Prisma.LedgerEntryWhereUniqueInput[];
     disconnect?: Prisma.LedgerEntryWhereUniqueInput | Prisma.LedgerEntryWhereUniqueInput[];
     delete?: Prisma.LedgerEntryWhereUniqueInput | Prisma.LedgerEntryWhereUniqueInput[];
     connect?: Prisma.LedgerEntryWhereUniqueInput | Prisma.LedgerEntryWhereUniqueInput[];
-    update?: Prisma.LedgerEntryUpdateWithWhereUniqueWithoutSavingGoalInput | Prisma.LedgerEntryUpdateWithWhereUniqueWithoutSavingGoalInput[];
-    updateMany?: Prisma.LedgerEntryUpdateManyWithWhereWithoutSavingGoalInput | Prisma.LedgerEntryUpdateManyWithWhereWithoutSavingGoalInput[];
+    update?: Prisma.LedgerEntryUpdateWithWhereUniqueWithoutSavingsGoalInput | Prisma.LedgerEntryUpdateWithWhereUniqueWithoutSavingsGoalInput[];
+    updateMany?: Prisma.LedgerEntryUpdateManyWithWhereWithoutSavingsGoalInput | Prisma.LedgerEntryUpdateManyWithWhereWithoutSavingsGoalInput[];
     deleteMany?: Prisma.LedgerEntryScalarWhereInput | Prisma.LedgerEntryScalarWhereInput[];
 };
 export type LedgerEntryCreateWithoutUserInput = {
@@ -483,7 +483,7 @@ export type LedgerEntryCreateWithoutUserInput = {
     payoutId?: string | null;
     createdAt?: Date | string;
     group?: Prisma.GroupCreateNestedOneWithoutLedgerEntryInput;
-    savingGoal?: Prisma.SavingsGoalCreateNestedOneWithoutLedgerEntriesInput;
+    savingsGoal?: Prisma.SavingsGoalCreateNestedOneWithoutLedgerEntriesInput;
 };
 export type LedgerEntryUncheckedCreateWithoutUserInput = {
     id?: string;
@@ -541,7 +541,7 @@ export type LedgerEntryCreateWithoutGroupInput = {
     payoutId?: string | null;
     createdAt?: Date | string;
     user: Prisma.UserCreateNestedOneWithoutLedgerEntryInput;
-    savingGoal?: Prisma.SavingsGoalCreateNestedOneWithoutLedgerEntriesInput;
+    savingsGoal?: Prisma.SavingsGoalCreateNestedOneWithoutLedgerEntriesInput;
 };
 export type LedgerEntryUncheckedCreateWithoutGroupInput = {
     id?: string;
@@ -575,7 +575,7 @@ export type LedgerEntryUpdateManyWithWhereWithoutGroupInput = {
     where: Prisma.LedgerEntryScalarWhereInput;
     data: Prisma.XOR<Prisma.LedgerEntryUpdateManyMutationInput, Prisma.LedgerEntryUncheckedUpdateManyWithoutGroupInput>;
 };
-export type LedgerEntryCreateWithoutSavingGoalInput = {
+export type LedgerEntryCreateWithoutSavingsGoalInput = {
     id?: string;
     idempotencyKey: string;
     type: $Enums.LedgerType;
@@ -586,7 +586,7 @@ export type LedgerEntryCreateWithoutSavingGoalInput = {
     group?: Prisma.GroupCreateNestedOneWithoutLedgerEntryInput;
     user: Prisma.UserCreateNestedOneWithoutLedgerEntryInput;
 };
-export type LedgerEntryUncheckedCreateWithoutSavingGoalInput = {
+export type LedgerEntryUncheckedCreateWithoutSavingsGoalInput = {
     id?: string;
     idempotencyKey: string;
     groupId?: string | null;
@@ -597,26 +597,26 @@ export type LedgerEntryUncheckedCreateWithoutSavingGoalInput = {
     payoutId?: string | null;
     createdAt?: Date | string;
 };
-export type LedgerEntryCreateOrConnectWithoutSavingGoalInput = {
+export type LedgerEntryCreateOrConnectWithoutSavingsGoalInput = {
     where: Prisma.LedgerEntryWhereUniqueInput;
-    create: Prisma.XOR<Prisma.LedgerEntryCreateWithoutSavingGoalInput, Prisma.LedgerEntryUncheckedCreateWithoutSavingGoalInput>;
+    create: Prisma.XOR<Prisma.LedgerEntryCreateWithoutSavingsGoalInput, Prisma.LedgerEntryUncheckedCreateWithoutSavingsGoalInput>;
 };
-export type LedgerEntryCreateManySavingGoalInputEnvelope = {
-    data: Prisma.LedgerEntryCreateManySavingGoalInput | Prisma.LedgerEntryCreateManySavingGoalInput[];
+export type LedgerEntryCreateManySavingsGoalInputEnvelope = {
+    data: Prisma.LedgerEntryCreateManySavingsGoalInput | Prisma.LedgerEntryCreateManySavingsGoalInput[];
     skipDuplicates?: boolean;
 };
-export type LedgerEntryUpsertWithWhereUniqueWithoutSavingGoalInput = {
+export type LedgerEntryUpsertWithWhereUniqueWithoutSavingsGoalInput = {
     where: Prisma.LedgerEntryWhereUniqueInput;
-    update: Prisma.XOR<Prisma.LedgerEntryUpdateWithoutSavingGoalInput, Prisma.LedgerEntryUncheckedUpdateWithoutSavingGoalInput>;
-    create: Prisma.XOR<Prisma.LedgerEntryCreateWithoutSavingGoalInput, Prisma.LedgerEntryUncheckedCreateWithoutSavingGoalInput>;
+    update: Prisma.XOR<Prisma.LedgerEntryUpdateWithoutSavingsGoalInput, Prisma.LedgerEntryUncheckedUpdateWithoutSavingsGoalInput>;
+    create: Prisma.XOR<Prisma.LedgerEntryCreateWithoutSavingsGoalInput, Prisma.LedgerEntryUncheckedCreateWithoutSavingsGoalInput>;
 };
-export type LedgerEntryUpdateWithWhereUniqueWithoutSavingGoalInput = {
+export type LedgerEntryUpdateWithWhereUniqueWithoutSavingsGoalInput = {
     where: Prisma.LedgerEntryWhereUniqueInput;
-    data: Prisma.XOR<Prisma.LedgerEntryUpdateWithoutSavingGoalInput, Prisma.LedgerEntryUncheckedUpdateWithoutSavingGoalInput>;
+    data: Prisma.XOR<Prisma.LedgerEntryUpdateWithoutSavingsGoalInput, Prisma.LedgerEntryUncheckedUpdateWithoutSavingsGoalInput>;
 };
-export type LedgerEntryUpdateManyWithWhereWithoutSavingGoalInput = {
+export type LedgerEntryUpdateManyWithWhereWithoutSavingsGoalInput = {
     where: Prisma.LedgerEntryScalarWhereInput;
-    data: Prisma.XOR<Prisma.LedgerEntryUpdateManyMutationInput, Prisma.LedgerEntryUncheckedUpdateManyWithoutSavingGoalInput>;
+    data: Prisma.XOR<Prisma.LedgerEntryUpdateManyMutationInput, Prisma.LedgerEntryUncheckedUpdateManyWithoutSavingsGoalInput>;
 };
 export type LedgerEntryCreateManyUserInput = {
     id?: string;
@@ -638,7 +638,7 @@ export type LedgerEntryUpdateWithoutUserInput = {
     payoutId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     group?: Prisma.GroupUpdateOneWithoutLedgerEntryNestedInput;
-    savingGoal?: Prisma.SavingsGoalUpdateOneWithoutLedgerEntriesNestedInput;
+    savingsGoal?: Prisma.SavingsGoalUpdateOneWithoutLedgerEntriesNestedInput;
 };
 export type LedgerEntryUncheckedUpdateWithoutUserInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -682,7 +682,7 @@ export type LedgerEntryUpdateWithoutGroupInput = {
     payoutId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     user?: Prisma.UserUpdateOneRequiredWithoutLedgerEntryNestedInput;
-    savingGoal?: Prisma.SavingsGoalUpdateOneWithoutLedgerEntriesNestedInput;
+    savingsGoal?: Prisma.SavingsGoalUpdateOneWithoutLedgerEntriesNestedInput;
 };
 export type LedgerEntryUncheckedUpdateWithoutGroupInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -706,7 +706,7 @@ export type LedgerEntryUncheckedUpdateManyWithoutGroupInput = {
     payoutId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
-export type LedgerEntryCreateManySavingGoalInput = {
+export type LedgerEntryCreateManySavingsGoalInput = {
     id?: string;
     idempotencyKey: string;
     groupId?: string | null;
@@ -717,7 +717,7 @@ export type LedgerEntryCreateManySavingGoalInput = {
     payoutId?: string | null;
     createdAt?: Date | string;
 };
-export type LedgerEntryUpdateWithoutSavingGoalInput = {
+export type LedgerEntryUpdateWithoutSavingsGoalInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
     idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string;
     type?: Prisma.EnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType;
@@ -728,7 +728,7 @@ export type LedgerEntryUpdateWithoutSavingGoalInput = {
     group?: Prisma.GroupUpdateOneWithoutLedgerEntryNestedInput;
     user?: Prisma.UserUpdateOneRequiredWithoutLedgerEntryNestedInput;
 };
-export type LedgerEntryUncheckedUpdateWithoutSavingGoalInput = {
+export type LedgerEntryUncheckedUpdateWithoutSavingsGoalInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
     idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string;
     groupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -739,7 +739,7 @@ export type LedgerEntryUncheckedUpdateWithoutSavingGoalInput = {
     payoutId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
-export type LedgerEntryUncheckedUpdateManyWithoutSavingGoalInput = {
+export type LedgerEntryUncheckedUpdateManyWithoutSavingsGoalInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
     idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string;
     groupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
@@ -763,7 +763,7 @@ export type LedgerEntrySelect<ExtArgs extends runtime.Types.Extensions.InternalA
     createdAt?: boolean;
     group?: boolean | Prisma.LedgerEntry$groupArgs<ExtArgs>;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
-    savingGoal?: boolean | Prisma.LedgerEntry$savingGoalArgs<ExtArgs>;
+    savingsGoal?: boolean | Prisma.LedgerEntry$savingsGoalArgs<ExtArgs>;
 }, ExtArgs["result"]["ledgerEntry"]>;
 export type LedgerEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
@@ -778,7 +778,7 @@ export type LedgerEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
     createdAt?: boolean;
     group?: boolean | Prisma.LedgerEntry$groupArgs<ExtArgs>;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
-    savingGoal?: boolean | Prisma.LedgerEntry$savingGoalArgs<ExtArgs>;
+    savingsGoal?: boolean | Prisma.LedgerEntry$savingsGoalArgs<ExtArgs>;
 }, ExtArgs["result"]["ledgerEntry"]>;
 export type LedgerEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
@@ -793,7 +793,7 @@ export type LedgerEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
     createdAt?: boolean;
     group?: boolean | Prisma.LedgerEntry$groupArgs<ExtArgs>;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
-    savingGoal?: boolean | Prisma.LedgerEntry$savingGoalArgs<ExtArgs>;
+    savingsGoal?: boolean | Prisma.LedgerEntry$savingsGoalArgs<ExtArgs>;
 }, ExtArgs["result"]["ledgerEntry"]>;
 export type LedgerEntrySelectScalar = {
     id?: boolean;
@@ -811,24 +811,24 @@ export type LedgerEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type LedgerEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     group?: boolean | Prisma.LedgerEntry$groupArgs<ExtArgs>;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
-    savingGoal?: boolean | Prisma.LedgerEntry$savingGoalArgs<ExtArgs>;
+    savingsGoal?: boolean | Prisma.LedgerEntry$savingsGoalArgs<ExtArgs>;
 };
 export type LedgerEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     group?: boolean | Prisma.LedgerEntry$groupArgs<ExtArgs>;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
-    savingGoal?: boolean | Prisma.LedgerEntry$savingGoalArgs<ExtArgs>;
+    savingsGoal?: boolean | Prisma.LedgerEntry$savingsGoalArgs<ExtArgs>;
 };
 export type LedgerEntryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     group?: boolean | Prisma.LedgerEntry$groupArgs<ExtArgs>;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
-    savingGoal?: boolean | Prisma.LedgerEntry$savingGoalArgs<ExtArgs>;
+    savingsGoal?: boolean | Prisma.LedgerEntry$savingsGoalArgs<ExtArgs>;
 };
 export type $LedgerEntryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     name: "LedgerEntry";
     objects: {
         group: Prisma.$GroupPayload<ExtArgs> | null;
         user: Prisma.$UserPayload<ExtArgs>;
-        savingGoal: Prisma.$SavingsGoalPayload<ExtArgs> | null;
+        savingsGoal: Prisma.$SavingsGoalPayload<ExtArgs> | null;
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: string;
@@ -895,7 +895,7 @@ export interface Prisma__LedgerEntryClient<T, Null = never, ExtArgs extends runt
     readonly [Symbol.toStringTag]: "PrismaPromise";
     group<T extends Prisma.LedgerEntry$groupArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LedgerEntry$groupArgs<ExtArgs>>): Prisma.Prisma__GroupClient<runtime.Types.Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
     user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>;
-    savingGoal<T extends Prisma.LedgerEntry$savingGoalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LedgerEntry$savingGoalArgs<ExtArgs>>): Prisma.Prisma__SavingsGoalClient<runtime.Types.Result.GetResult<Prisma.$SavingsGoalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
+    savingsGoal<T extends Prisma.LedgerEntry$savingsGoalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LedgerEntry$savingsGoalArgs<ExtArgs>>): Prisma.Prisma__SavingsGoalClient<runtime.Types.Result.GetResult<Prisma.$SavingsGoalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
     then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): runtime.Types.Utils.JsPromise<TResult1 | TResult2>;
     catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): runtime.Types.Utils.JsPromise<T | TResult>;
     finally(onfinally?: (() => void) | undefined | null): runtime.Types.Utils.JsPromise<T>;
@@ -1018,7 +1018,7 @@ export type LedgerEntry$groupArgs<ExtArgs extends runtime.Types.Extensions.Inter
     include?: Prisma.GroupInclude<ExtArgs> | null;
     where?: Prisma.GroupWhereInput;
 };
-export type LedgerEntry$savingGoalArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type LedgerEntry$savingsGoalArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.SavingsGoalSelect<ExtArgs> | null;
     omit?: Prisma.SavingsGoalOmit<ExtArgs> | null;
     include?: Prisma.SavingsGoalInclude<ExtArgs> | null;

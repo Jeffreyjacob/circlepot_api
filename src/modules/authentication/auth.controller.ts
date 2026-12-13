@@ -15,10 +15,12 @@ import type { Response, Request } from "express";
 import { ForgetPasswordDto } from "./dto/forget-password.dto";
 import { ResetPasswordDto } from "./dto/reset-password.dto";
 import { Throttle } from "@nestjs/throttler";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 
 const REFRESH_COOKIE = "refresh_token";
 const COOKIE_PATH = "/api/v1/auth";
 
+@ApiTags("auth")
 @Controller("auth")
 export class AuthController {
   constructor(
@@ -87,6 +89,7 @@ export class AuthController {
     return result;
   }
 
+  @ApiBearerAuth()
   @Post("logout")
   @HttpCode(204)
   async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {

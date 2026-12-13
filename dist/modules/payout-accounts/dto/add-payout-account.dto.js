@@ -10,10 +10,14 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AddPayoutAccountDto = void 0;
+const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class AddPayoutAccountDto {
     bankCode;
     accountNumber;
+    static _OPENAPI_METADATA_FACTORY() {
+        return { bankCode: { required: true, type: () => String, pattern: "^\\d{3,8}$" }, accountNumber: { required: true, type: () => String, pattern: "^\\d{10}$" } };
+    }
 }
 exports.AddPayoutAccountDto = AddPayoutAccountDto;
 __decorate([

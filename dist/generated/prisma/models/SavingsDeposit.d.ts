@@ -25,6 +25,8 @@ export type SavingsDepositMinAggregateOutputType = {
     dueAt: Date | null;
     status: $Enums.InstallmentStatus | null;
     paidAt: Date | null;
+    dueSoonReminderSentAt: Date | null;
+    overdueNoticeSentAt: Date | null;
     createdAt: Date | null;
 };
 export type SavingsDepositMaxAggregateOutputType = {
@@ -35,6 +37,8 @@ export type SavingsDepositMaxAggregateOutputType = {
     dueAt: Date | null;
     status: $Enums.InstallmentStatus | null;
     paidAt: Date | null;
+    dueSoonReminderSentAt: Date | null;
+    overdueNoticeSentAt: Date | null;
     createdAt: Date | null;
 };
 export type SavingsDepositCountAggregateOutputType = {
@@ -45,6 +49,8 @@ export type SavingsDepositCountAggregateOutputType = {
     dueAt: number;
     status: number;
     paidAt: number;
+    dueSoonReminderSentAt: number;
+    overdueNoticeSentAt: number;
     createdAt: number;
     _all: number;
 };
@@ -64,6 +70,8 @@ export type SavingsDepositMinAggregateInputType = {
     dueAt?: true;
     status?: true;
     paidAt?: true;
+    dueSoonReminderSentAt?: true;
+    overdueNoticeSentAt?: true;
     createdAt?: true;
 };
 export type SavingsDepositMaxAggregateInputType = {
@@ -74,6 +82,8 @@ export type SavingsDepositMaxAggregateInputType = {
     dueAt?: true;
     status?: true;
     paidAt?: true;
+    dueSoonReminderSentAt?: true;
+    overdueNoticeSentAt?: true;
     createdAt?: true;
 };
 export type SavingsDepositCountAggregateInputType = {
@@ -84,6 +94,8 @@ export type SavingsDepositCountAggregateInputType = {
     dueAt?: true;
     status?: true;
     paidAt?: true;
+    dueSoonReminderSentAt?: true;
+    overdueNoticeSentAt?: true;
     createdAt?: true;
     _all?: true;
 };
@@ -123,6 +135,8 @@ export type SavingsDepositGroupByOutputType = {
     dueAt: Date;
     status: $Enums.InstallmentStatus;
     paidAt: Date | null;
+    dueSoonReminderSentAt: Date | null;
+    overdueNoticeSentAt: Date | null;
     createdAt: Date;
     _count: SavingsDepositCountAggregateOutputType | null;
     _avg: SavingsDepositAvgAggregateOutputType | null;
@@ -144,6 +158,8 @@ export type SavingsDepositWhereInput = {
     dueAt?: Prisma.DateTimeFilter<"SavingsDeposit"> | Date | string;
     status?: Prisma.EnumInstallmentStatusFilter<"SavingsDeposit"> | $Enums.InstallmentStatus;
     paidAt?: Prisma.DateTimeNullableFilter<"SavingsDeposit"> | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.DateTimeNullableFilter<"SavingsDeposit"> | Date | string | null;
+    overdueNoticeSentAt?: Prisma.DateTimeNullableFilter<"SavingsDeposit"> | Date | string | null;
     createdAt?: Prisma.DateTimeFilter<"SavingsDeposit"> | Date | string;
     goal?: Prisma.XOR<Prisma.SavingsGoalScalarRelationFilter, Prisma.SavingsGoalWhereInput>;
     payments?: Prisma.PaymentListRelationFilter;
@@ -156,6 +172,8 @@ export type SavingsDepositOrderByWithRelationInput = {
     dueAt?: Prisma.SortOrder;
     status?: Prisma.SortOrder;
     paidAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+    dueSoonReminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+    overdueNoticeSentAt?: Prisma.SortOrderInput | Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     goal?: Prisma.SavingsGoalOrderByWithRelationInput;
     payments?: Prisma.PaymentOrderByRelationAggregateInput;
@@ -172,6 +190,8 @@ export type SavingsDepositWhereUniqueInput = Prisma.AtLeast<{
     dueAt?: Prisma.DateTimeFilter<"SavingsDeposit"> | Date | string;
     status?: Prisma.EnumInstallmentStatusFilter<"SavingsDeposit"> | $Enums.InstallmentStatus;
     paidAt?: Prisma.DateTimeNullableFilter<"SavingsDeposit"> | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.DateTimeNullableFilter<"SavingsDeposit"> | Date | string | null;
+    overdueNoticeSentAt?: Prisma.DateTimeNullableFilter<"SavingsDeposit"> | Date | string | null;
     createdAt?: Prisma.DateTimeFilter<"SavingsDeposit"> | Date | string;
     goal?: Prisma.XOR<Prisma.SavingsGoalScalarRelationFilter, Prisma.SavingsGoalWhereInput>;
     payments?: Prisma.PaymentListRelationFilter;
@@ -184,6 +204,8 @@ export type SavingsDepositOrderByWithAggregationInput = {
     dueAt?: Prisma.SortOrder;
     status?: Prisma.SortOrder;
     paidAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+    dueSoonReminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+    overdueNoticeSentAt?: Prisma.SortOrderInput | Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     _count?: Prisma.SavingsDepositCountOrderByAggregateInput;
     _avg?: Prisma.SavingsDepositAvgOrderByAggregateInput;
@@ -202,6 +224,8 @@ export type SavingsDepositScalarWhereWithAggregatesInput = {
     dueAt?: Prisma.DateTimeWithAggregatesFilter<"SavingsDeposit"> | Date | string;
     status?: Prisma.EnumInstallmentStatusWithAggregatesFilter<"SavingsDeposit"> | $Enums.InstallmentStatus;
     paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SavingsDeposit"> | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SavingsDeposit"> | Date | string | null;
+    overdueNoticeSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SavingsDeposit"> | Date | string | null;
     createdAt?: Prisma.DateTimeWithAggregatesFilter<"SavingsDeposit"> | Date | string;
 };
 export type SavingsDepositCreateInput = {
@@ -211,6 +235,8 @@ export type SavingsDepositCreateInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     goal: Prisma.SavingsGoalCreateNestedOneWithoutDepositInput;
     payments?: Prisma.PaymentCreateNestedManyWithoutSavingsDepositInput;
@@ -223,6 +249,8 @@ export type SavingsDepositUncheckedCreateInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSavingsDepositInput;
 };
@@ -233,6 +261,8 @@ export type SavingsDepositUpdateInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     goal?: Prisma.SavingsGoalUpdateOneRequiredWithoutDepositNestedInput;
     payments?: Prisma.PaymentUpdateManyWithoutSavingsDepositNestedInput;
@@ -245,6 +275,8 @@ export type SavingsDepositUncheckedUpdateInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutSavingsDepositNestedInput;
 };
@@ -256,6 +288,8 @@ export type SavingsDepositCreateManyInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
 };
 export type SavingsDepositUpdateManyMutationInput = {
@@ -265,6 +299,8 @@ export type SavingsDepositUpdateManyMutationInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 export type SavingsDepositUncheckedUpdateManyInput = {
@@ -275,6 +311,8 @@ export type SavingsDepositUncheckedUpdateManyInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 export type SavingsDepositNullableScalarRelationFilter = {
@@ -301,6 +339,8 @@ export type SavingsDepositCountOrderByAggregateInput = {
     dueAt?: Prisma.SortOrder;
     status?: Prisma.SortOrder;
     paidAt?: Prisma.SortOrder;
+    dueSoonReminderSentAt?: Prisma.SortOrder;
+    overdueNoticeSentAt?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
 };
 export type SavingsDepositAvgOrderByAggregateInput = {
@@ -315,6 +355,8 @@ export type SavingsDepositMaxOrderByAggregateInput = {
     dueAt?: Prisma.SortOrder;
     status?: Prisma.SortOrder;
     paidAt?: Prisma.SortOrder;
+    dueSoonReminderSentAt?: Prisma.SortOrder;
+    overdueNoticeSentAt?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
 };
 export type SavingsDepositMinOrderByAggregateInput = {
@@ -325,6 +367,8 @@ export type SavingsDepositMinOrderByAggregateInput = {
     dueAt?: Prisma.SortOrder;
     status?: Prisma.SortOrder;
     paidAt?: Prisma.SortOrder;
+    dueSoonReminderSentAt?: Prisma.SortOrder;
+    overdueNoticeSentAt?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
 };
 export type SavingsDepositSumOrderByAggregateInput = {
@@ -390,6 +434,8 @@ export type SavingsDepositCreateWithoutPaymentsInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     goal: Prisma.SavingsGoalCreateNestedOneWithoutDepositInput;
 };
@@ -401,6 +447,8 @@ export type SavingsDepositUncheckedCreateWithoutPaymentsInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
 };
 export type SavingsDepositCreateOrConnectWithoutPaymentsInput = {
@@ -423,6 +471,8 @@ export type SavingsDepositUpdateWithoutPaymentsInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     goal?: Prisma.SavingsGoalUpdateOneRequiredWithoutDepositNestedInput;
 };
@@ -434,6 +484,8 @@ export type SavingsDepositUncheckedUpdateWithoutPaymentsInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 export type SavingsDepositCreateWithoutGoalInput = {
@@ -443,6 +495,8 @@ export type SavingsDepositCreateWithoutGoalInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     payments?: Prisma.PaymentCreateNestedManyWithoutSavingsDepositInput;
 };
@@ -453,6 +507,8 @@ export type SavingsDepositUncheckedCreateWithoutGoalInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutSavingsDepositInput;
 };
@@ -488,6 +544,8 @@ export type SavingsDepositScalarWhereInput = {
     dueAt?: Prisma.DateTimeFilter<"SavingsDeposit"> | Date | string;
     status?: Prisma.EnumInstallmentStatusFilter<"SavingsDeposit"> | $Enums.InstallmentStatus;
     paidAt?: Prisma.DateTimeNullableFilter<"SavingsDeposit"> | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.DateTimeNullableFilter<"SavingsDeposit"> | Date | string | null;
+    overdueNoticeSentAt?: Prisma.DateTimeNullableFilter<"SavingsDeposit"> | Date | string | null;
     createdAt?: Prisma.DateTimeFilter<"SavingsDeposit"> | Date | string;
 };
 export type SavingsDepositCreateManyGoalInput = {
@@ -497,6 +555,8 @@ export type SavingsDepositCreateManyGoalInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
 };
 export type SavingsDepositUpdateWithoutGoalInput = {
@@ -506,6 +566,8 @@ export type SavingsDepositUpdateWithoutGoalInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     payments?: Prisma.PaymentUpdateManyWithoutSavingsDepositNestedInput;
 };
@@ -516,6 +578,8 @@ export type SavingsDepositUncheckedUpdateWithoutGoalInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutSavingsDepositNestedInput;
 };
@@ -526,6 +590,8 @@ export type SavingsDepositUncheckedUpdateManyWithoutGoalInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 export type SavingsDepositCountOutputType = {
@@ -548,6 +614,8 @@ export type SavingsDepositSelect<ExtArgs extends runtime.Types.Extensions.Intern
     dueAt?: boolean;
     status?: boolean;
     paidAt?: boolean;
+    dueSoonReminderSentAt?: boolean;
+    overdueNoticeSentAt?: boolean;
     createdAt?: boolean;
     goal?: boolean | Prisma.SavingsGoalDefaultArgs<ExtArgs>;
     payments?: boolean | Prisma.SavingsDeposit$paymentsArgs<ExtArgs>;
@@ -561,6 +629,8 @@ export type SavingsDepositSelectCreateManyAndReturn<ExtArgs extends runtime.Type
     dueAt?: boolean;
     status?: boolean;
     paidAt?: boolean;
+    dueSoonReminderSentAt?: boolean;
+    overdueNoticeSentAt?: boolean;
     createdAt?: boolean;
     goal?: boolean | Prisma.SavingsGoalDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["savingsDeposit"]>;
@@ -572,6 +642,8 @@ export type SavingsDepositSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
     dueAt?: boolean;
     status?: boolean;
     paidAt?: boolean;
+    dueSoonReminderSentAt?: boolean;
+    overdueNoticeSentAt?: boolean;
     createdAt?: boolean;
     goal?: boolean | Prisma.SavingsGoalDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["savingsDeposit"]>;
@@ -583,9 +655,11 @@ export type SavingsDepositSelectScalar = {
     dueAt?: boolean;
     status?: boolean;
     paidAt?: boolean;
+    dueSoonReminderSentAt?: boolean;
+    overdueNoticeSentAt?: boolean;
     createdAt?: boolean;
 };
-export type SavingsDepositOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "goalId" | "sequence" | "amountKobo" | "dueAt" | "status" | "paidAt" | "createdAt", ExtArgs["result"]["savingsDeposit"]>;
+export type SavingsDepositOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "goalId" | "sequence" | "amountKobo" | "dueAt" | "status" | "paidAt" | "dueSoonReminderSentAt" | "overdueNoticeSentAt" | "createdAt", ExtArgs["result"]["savingsDeposit"]>;
 export type SavingsDepositInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     goal?: boolean | Prisma.SavingsGoalDefaultArgs<ExtArgs>;
     payments?: boolean | Prisma.SavingsDeposit$paymentsArgs<ExtArgs>;
@@ -611,6 +685,8 @@ export type $SavingsDepositPayload<ExtArgs extends runtime.Types.Extensions.Inte
         dueAt: Date;
         status: $Enums.InstallmentStatus;
         paidAt: Date | null;
+        dueSoonReminderSentAt: Date | null;
+        overdueNoticeSentAt: Date | null;
         createdAt: Date;
     }, ExtArgs["result"]["savingsDeposit"]>;
     composites: {};
@@ -678,6 +754,8 @@ export interface SavingsDepositFieldRefs {
     readonly dueAt: Prisma.FieldRef<"SavingsDeposit", 'DateTime'>;
     readonly status: Prisma.FieldRef<"SavingsDeposit", 'InstallmentStatus'>;
     readonly paidAt: Prisma.FieldRef<"SavingsDeposit", 'DateTime'>;
+    readonly dueSoonReminderSentAt: Prisma.FieldRef<"SavingsDeposit", 'DateTime'>;
+    readonly overdueNoticeSentAt: Prisma.FieldRef<"SavingsDeposit", 'DateTime'>;
     readonly createdAt: Prisma.FieldRef<"SavingsDeposit", 'DateTime'>;
 }
 export type SavingsDepositFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {

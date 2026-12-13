@@ -7,62 +7,62 @@ export declare class GroupService {
     create(userId: string, dto: CreateGroupDto): Promise<{
         cycleAmountKobo: number;
         installmentsPerCycle: number;
-        name: string;
         id: string;
+        name: string;
         createdAt: Date;
-        _count: {
-            members: number;
-        };
+        hostId: string;
         potKobo: number;
         seats: number;
         frequency: import("../../generated/prisma/enums").Frequency;
         startDate: Date;
         endDate: Date;
         heldPercent: number;
-        hostId: string;
         lateFreeKobo: number;
         status: GroupStatus;
+        _count: {
+            members: number;
+        };
     }>;
     listMine(userId: string, scope: "current" | "ended"): Prisma.PrismaPromise<{
-        name: string;
         id: string;
+        name: string;
         createdAt: Date;
-        _count: {
-            members: number;
-        };
+        hostId: string;
         potKobo: number;
         seats: number;
         frequency: import("../../generated/prisma/enums").Frequency;
         startDate: Date;
         endDate: Date;
         heldPercent: number;
-        hostId: string;
         lateFreeKobo: number;
         status: GroupStatus;
+        _count: {
+            members: number;
+        };
     }[]>;
     getForMember(userId: string, groupId: string): Promise<{
-        name: string;
         id: string;
+        name: string;
         createdAt: Date;
-        _count: {
-            members: number;
-        };
+        hostId: string;
         potKobo: number;
         seats: number;
         frequency: import("../../generated/prisma/enums").Frequency;
         startDate: Date;
         endDate: Date;
         heldPercent: number;
-        hostId: string;
         lateFreeKobo: number;
         status: GroupStatus;
+        _count: {
+            members: number;
+        };
         members: {
-            user: {
-                name: string;
-                id: string;
-            };
             id: string;
             payoutOrder: number | null;
+            user: {
+                id: string;
+                name: string;
+            };
         }[];
     }>;
     getMyInstallments(userId: string, groupId: string): Promise<{

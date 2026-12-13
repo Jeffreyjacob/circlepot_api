@@ -72,8 +72,9 @@ export declare const LedgerType: {
 export type LedgerType = (typeof LedgerType)[keyof typeof LedgerType];
 export declare const SavingsStatus: {
     readonly ACTIVE: "ACTIVE";
-    readonly MATURED: "MATURED";
-    readonly WIDTHDRAWN: "WIDTHDRAWN";
+    readonly TARGET_REACHED: "TARGET_REACHED";
+    readonly COMPLETED: "COMPLETED";
+    readonly CANCELLED: "CANCELLED";
 };
 export type SavingsStatus = (typeof SavingsStatus)[keyof typeof SavingsStatus];
 export declare const UnlockRule: {

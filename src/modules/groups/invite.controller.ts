@@ -12,7 +12,10 @@ import { JwtAuthGuard } from "../../common/guards/jwt-auth.guard";
 import { InviteService } from "./invite.service";
 import { CurrentUser } from "../../common/decorators/current-user.decorator";
 import { AcceptInviteDto } from "./dto/accept-invite.dto";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 
+@ApiTags("invites")
+@ApiBearerAuth()
 @Controller("invites")
 @UseGuards(JwtAuthGuard)
 export class InviteController {

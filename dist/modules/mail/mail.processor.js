@@ -17,6 +17,9 @@ const verify_email_template_1 = require("./templates/verify-email.template");
 const password_changed_template_1 = require("./templates/password-changed.template");
 const reset_password_1 = require("./templates/reset-password");
 const group_invite_template_1 = require("./templates/group-invite.template");
+const installment_dueSoon_1 = require("./templates/installment-dueSoon");
+const installmentOverdue_1 = require("./templates/installmentOverdue");
+const saving_deposit_template_1 = require("./templates/saving-deposit.template");
 let MailProcessor = class MailProcessor extends bullmq_1.WorkerHost {
     mail;
     constructor(mail) {
@@ -38,6 +41,37 @@ let MailProcessor = class MailProcessor extends bullmq_1.WorkerHost {
                 return (0, reset_password_1.resetPasswordTemplate)({ name: data.name, url: data.url });
             case "group-invite":
                 return (0, group_invite_template_1.groupInviteTemplate)({ ...data });
+            case "installment-dueSoon":
+                return (0, installment_dueSoon_1.installmentDueSoon)({
+                    name: data.name,
+                    dueAt: data.dueAt,
+                    group: data.group,
+                    amountKobo: data.amountKobo,
+                    url: data.url,
+                });
+            case "installment-overdue":
+                return (0, installmentOverdue_1.installmentOverdue)({
+                    name: data.name,
+                    amountKobo: data.amountKobo,
+                    group: data.group,
+                    lateFeeKobo: data.lateFeeKobo,
+                    url: data.url,
+                });
+            case "saving-deposit-dueSoon":
+                return (0, saving_deposit_template_1.depositDueSoon)({
+                    name: data.name,
+                    amountKobo: data.amountKobo,
+                    goal: data.goal,
+                    dueAt: data.dueAt,
+                    url: data.url,
+                });
+            case "saving-deposit-overdue":
+                return (0, saving_deposit_template_1.depositOverdue)({
+                    name: data.name,
+                    amountKobo: data.amountKobo,
+                    goal: data.goal,
+                    url: data.url,
+                });
         }
     }
 };

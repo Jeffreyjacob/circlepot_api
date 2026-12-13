@@ -10,9 +10,13 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SetOrderDto = void 0;
+const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class SetOrderDto {
     membershipIds;
+    static _OPENAPI_METADATA_FACTORY() {
+        return { membershipIds: { required: true, type: () => [String], uniqueItems: true, format: "uuid", minItems: 2, maxItems: 20 } };
+    }
 }
 exports.SetOrderDto = SetOrderDto;
 __decorate([

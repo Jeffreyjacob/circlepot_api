@@ -29,6 +29,8 @@ export type InstallmentMinAggregateOutputType = {
     dueAt: Date | null;
     status: $Enums.InstallmentStatus | null;
     paidAt: Date | null;
+    dueSoonReminderSentAt: Date | null;
+    overdueNoticeSentAt: Date | null;
     createdAt: Date | null;
     updatedAt: Date | null;
 };
@@ -42,6 +44,8 @@ export type InstallmentMaxAggregateOutputType = {
     dueAt: Date | null;
     status: $Enums.InstallmentStatus | null;
     paidAt: Date | null;
+    dueSoonReminderSentAt: Date | null;
+    overdueNoticeSentAt: Date | null;
     createdAt: Date | null;
     updatedAt: Date | null;
 };
@@ -55,6 +59,8 @@ export type InstallmentCountAggregateOutputType = {
     dueAt: number;
     status: number;
     paidAt: number;
+    dueSoonReminderSentAt: number;
+    overdueNoticeSentAt: number;
     createdAt: number;
     updatedAt: number;
     _all: number;
@@ -79,6 +85,8 @@ export type InstallmentMinAggregateInputType = {
     dueAt?: true;
     status?: true;
     paidAt?: true;
+    dueSoonReminderSentAt?: true;
+    overdueNoticeSentAt?: true;
     createdAt?: true;
     updatedAt?: true;
 };
@@ -92,6 +100,8 @@ export type InstallmentMaxAggregateInputType = {
     dueAt?: true;
     status?: true;
     paidAt?: true;
+    dueSoonReminderSentAt?: true;
+    overdueNoticeSentAt?: true;
     createdAt?: true;
     updatedAt?: true;
 };
@@ -105,6 +115,8 @@ export type InstallmentCountAggregateInputType = {
     dueAt?: true;
     status?: true;
     paidAt?: true;
+    dueSoonReminderSentAt?: true;
+    overdueNoticeSentAt?: true;
     createdAt?: true;
     updatedAt?: true;
     _all?: true;
@@ -147,6 +159,8 @@ export type InstallmentGroupByOutputType = {
     dueAt: Date;
     status: $Enums.InstallmentStatus;
     paidAt: Date | null;
+    dueSoonReminderSentAt: Date | null;
+    overdueNoticeSentAt: Date | null;
     createdAt: Date;
     updatedAt: Date;
     _count: InstallmentCountAggregateOutputType | null;
@@ -171,6 +185,8 @@ export type InstallmentWhereInput = {
     dueAt?: Prisma.DateTimeFilter<"Installment"> | Date | string;
     status?: Prisma.EnumInstallmentStatusFilter<"Installment"> | $Enums.InstallmentStatus;
     paidAt?: Prisma.DateTimeNullableFilter<"Installment"> | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.DateTimeNullableFilter<"Installment"> | Date | string | null;
+    overdueNoticeSentAt?: Prisma.DateTimeNullableFilter<"Installment"> | Date | string | null;
     createdAt?: Prisma.DateTimeFilter<"Installment"> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<"Installment"> | Date | string;
     cycle?: Prisma.XOR<Prisma.CycleScalarRelationFilter, Prisma.CycleWhereInput>;
@@ -187,6 +203,8 @@ export type InstallmentOrderByWithRelationInput = {
     dueAt?: Prisma.SortOrder;
     status?: Prisma.SortOrder;
     paidAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+    dueSoonReminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+    overdueNoticeSentAt?: Prisma.SortOrderInput | Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     updatedAt?: Prisma.SortOrder;
     cycle?: Prisma.CycleOrderByWithRelationInput;
@@ -207,6 +225,8 @@ export type InstallmentWhereUniqueInput = Prisma.AtLeast<{
     dueAt?: Prisma.DateTimeFilter<"Installment"> | Date | string;
     status?: Prisma.EnumInstallmentStatusFilter<"Installment"> | $Enums.InstallmentStatus;
     paidAt?: Prisma.DateTimeNullableFilter<"Installment"> | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.DateTimeNullableFilter<"Installment"> | Date | string | null;
+    overdueNoticeSentAt?: Prisma.DateTimeNullableFilter<"Installment"> | Date | string | null;
     createdAt?: Prisma.DateTimeFilter<"Installment"> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<"Installment"> | Date | string;
     cycle?: Prisma.XOR<Prisma.CycleScalarRelationFilter, Prisma.CycleWhereInput>;
@@ -223,6 +243,8 @@ export type InstallmentOrderByWithAggregationInput = {
     dueAt?: Prisma.SortOrder;
     status?: Prisma.SortOrder;
     paidAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+    dueSoonReminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder;
+    overdueNoticeSentAt?: Prisma.SortOrderInput | Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     updatedAt?: Prisma.SortOrder;
     _count?: Prisma.InstallmentCountOrderByAggregateInput;
@@ -244,6 +266,8 @@ export type InstallmentScalarWhereWithAggregatesInput = {
     dueAt?: Prisma.DateTimeWithAggregatesFilter<"Installment"> | Date | string;
     status?: Prisma.EnumInstallmentStatusWithAggregatesFilter<"Installment"> | $Enums.InstallmentStatus;
     paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Installment"> | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Installment"> | Date | string | null;
+    overdueNoticeSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Installment"> | Date | string | null;
     createdAt?: Prisma.DateTimeWithAggregatesFilter<"Installment"> | Date | string;
     updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Installment"> | Date | string;
 };
@@ -255,6 +279,8 @@ export type InstallmentCreateInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     updatedAt?: Date | string;
     cycle: Prisma.CycleCreateNestedOneWithoutInstallmentsInput;
@@ -271,6 +297,8 @@ export type InstallmentUncheckedCreateInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     updatedAt?: Date | string;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutInstallmentInput;
@@ -283,6 +311,8 @@ export type InstallmentUpdateInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     cycle?: Prisma.CycleUpdateOneRequiredWithoutInstallmentsNestedInput;
@@ -299,6 +329,8 @@ export type InstallmentUncheckedUpdateInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutInstallmentNestedInput;
@@ -313,6 +345,8 @@ export type InstallmentCreateManyInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     updatedAt?: Date | string;
 };
@@ -324,6 +358,8 @@ export type InstallmentUpdateManyMutationInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -337,6 +373,8 @@ export type InstallmentUncheckedUpdateManyInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -363,6 +401,8 @@ export type InstallmentCountOrderByAggregateInput = {
     dueAt?: Prisma.SortOrder;
     status?: Prisma.SortOrder;
     paidAt?: Prisma.SortOrder;
+    dueSoonReminderSentAt?: Prisma.SortOrder;
+    overdueNoticeSentAt?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     updatedAt?: Prisma.SortOrder;
 };
@@ -381,6 +421,8 @@ export type InstallmentMaxOrderByAggregateInput = {
     dueAt?: Prisma.SortOrder;
     status?: Prisma.SortOrder;
     paidAt?: Prisma.SortOrder;
+    dueSoonReminderSentAt?: Prisma.SortOrder;
+    overdueNoticeSentAt?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     updatedAt?: Prisma.SortOrder;
 };
@@ -394,6 +436,8 @@ export type InstallmentMinOrderByAggregateInput = {
     dueAt?: Prisma.SortOrder;
     status?: Prisma.SortOrder;
     paidAt?: Prisma.SortOrder;
+    dueSoonReminderSentAt?: Prisma.SortOrder;
+    overdueNoticeSentAt?: Prisma.SortOrder;
     createdAt?: Prisma.SortOrder;
     updatedAt?: Prisma.SortOrder;
 };
@@ -507,6 +551,8 @@ export type InstallmentCreateWithoutMembershipInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     updatedAt?: Date | string;
     cycle: Prisma.CycleCreateNestedOneWithoutInstallmentsInput;
@@ -521,6 +567,8 @@ export type InstallmentUncheckedCreateWithoutMembershipInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     updatedAt?: Date | string;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutInstallmentInput;
@@ -559,6 +607,8 @@ export type InstallmentScalarWhereInput = {
     dueAt?: Prisma.DateTimeFilter<"Installment"> | Date | string;
     status?: Prisma.EnumInstallmentStatusFilter<"Installment"> | $Enums.InstallmentStatus;
     paidAt?: Prisma.DateTimeNullableFilter<"Installment"> | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.DateTimeNullableFilter<"Installment"> | Date | string | null;
+    overdueNoticeSentAt?: Prisma.DateTimeNullableFilter<"Installment"> | Date | string | null;
     createdAt?: Prisma.DateTimeFilter<"Installment"> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<"Installment"> | Date | string;
 };
@@ -570,6 +620,8 @@ export type InstallmentCreateWithoutCycleInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     updatedAt?: Date | string;
     membership: Prisma.MembershipCreateNestedOneWithoutInstallmentsInput;
@@ -584,6 +636,8 @@ export type InstallmentUncheckedCreateWithoutCycleInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     updatedAt?: Date | string;
     payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutInstallmentInput;
@@ -617,6 +671,8 @@ export type InstallmentCreateWithoutPaymentsInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     updatedAt?: Date | string;
     cycle: Prisma.CycleCreateNestedOneWithoutInstallmentsInput;
@@ -632,6 +688,8 @@ export type InstallmentUncheckedCreateWithoutPaymentsInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     updatedAt?: Date | string;
 };
@@ -656,6 +714,8 @@ export type InstallmentUpdateWithoutPaymentsInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     cycle?: Prisma.CycleUpdateOneRequiredWithoutInstallmentsNestedInput;
@@ -671,6 +731,8 @@ export type InstallmentUncheckedUpdateWithoutPaymentsInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -683,6 +745,8 @@ export type InstallmentCreateManyMembershipInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     updatedAt?: Date | string;
 };
@@ -694,6 +758,8 @@ export type InstallmentUpdateWithoutMembershipInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     cycle?: Prisma.CycleUpdateOneRequiredWithoutInstallmentsNestedInput;
@@ -708,6 +774,8 @@ export type InstallmentUncheckedUpdateWithoutMembershipInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutInstallmentNestedInput;
@@ -721,6 +789,8 @@ export type InstallmentUncheckedUpdateManyWithoutMembershipInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -733,6 +803,8 @@ export type InstallmentCreateManyCycleInput = {
     dueAt: Date | string;
     status?: $Enums.InstallmentStatus;
     paidAt?: Date | string | null;
+    dueSoonReminderSentAt?: Date | string | null;
+    overdueNoticeSentAt?: Date | string | null;
     createdAt?: Date | string;
     updatedAt?: Date | string;
 };
@@ -744,6 +816,8 @@ export type InstallmentUpdateWithoutCycleInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     membership?: Prisma.MembershipUpdateOneRequiredWithoutInstallmentsNestedInput;
@@ -758,6 +832,8 @@ export type InstallmentUncheckedUpdateWithoutCycleInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     payments?: Prisma.PaymentUncheckedUpdateManyWithoutInstallmentNestedInput;
@@ -771,6 +847,8 @@ export type InstallmentUncheckedUpdateManyWithoutCycleInput = {
     dueAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     status?: Prisma.EnumInstallmentStatusFieldUpdateOperationsInput | $Enums.InstallmentStatus;
     paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    dueSoonReminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    overdueNoticeSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -796,6 +874,8 @@ export type InstallmentSelect<ExtArgs extends runtime.Types.Extensions.InternalA
     dueAt?: boolean;
     status?: boolean;
     paidAt?: boolean;
+    dueSoonReminderSentAt?: boolean;
+    overdueNoticeSentAt?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     cycle?: boolean | Prisma.CycleDefaultArgs<ExtArgs>;
@@ -813,6 +893,8 @@ export type InstallmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
     dueAt?: boolean;
     status?: boolean;
     paidAt?: boolean;
+    dueSoonReminderSentAt?: boolean;
+    overdueNoticeSentAt?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     cycle?: boolean | Prisma.CycleDefaultArgs<ExtArgs>;
@@ -828,6 +910,8 @@ export type InstallmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
     dueAt?: boolean;
     status?: boolean;
     paidAt?: boolean;
+    dueSoonReminderSentAt?: boolean;
+    overdueNoticeSentAt?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     cycle?: boolean | Prisma.CycleDefaultArgs<ExtArgs>;
@@ -843,10 +927,12 @@ export type InstallmentSelectScalar = {
     dueAt?: boolean;
     status?: boolean;
     paidAt?: boolean;
+    dueSoonReminderSentAt?: boolean;
+    overdueNoticeSentAt?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
 };
-export type InstallmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cycleId" | "membershipId" | "sequence" | "amountKobo" | "lateFeeKobo" | "dueAt" | "status" | "paidAt" | "createdAt" | "updatedAt", ExtArgs["result"]["installment"]>;
+export type InstallmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cycleId" | "membershipId" | "sequence" | "amountKobo" | "lateFeeKobo" | "dueAt" | "status" | "paidAt" | "dueSoonReminderSentAt" | "overdueNoticeSentAt" | "createdAt" | "updatedAt", ExtArgs["result"]["installment"]>;
 export type InstallmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     cycle?: boolean | Prisma.CycleDefaultArgs<ExtArgs>;
     membership?: boolean | Prisma.MembershipDefaultArgs<ExtArgs>;
@@ -878,6 +964,8 @@ export type $InstallmentPayload<ExtArgs extends runtime.Types.Extensions.Interna
         dueAt: Date;
         status: $Enums.InstallmentStatus;
         paidAt: Date | null;
+        dueSoonReminderSentAt: Date | null;
+        overdueNoticeSentAt: Date | null;
         createdAt: Date;
         updatedAt: Date;
     }, ExtArgs["result"]["installment"]>;
@@ -949,6 +1037,8 @@ export interface InstallmentFieldRefs {
     readonly dueAt: Prisma.FieldRef<"Installment", 'DateTime'>;
     readonly status: Prisma.FieldRef<"Installment", 'InstallmentStatus'>;
     readonly paidAt: Prisma.FieldRef<"Installment", 'DateTime'>;
+    readonly dueSoonReminderSentAt: Prisma.FieldRef<"Installment", 'DateTime'>;
+    readonly overdueNoticeSentAt: Prisma.FieldRef<"Installment", 'DateTime'>;
     readonly createdAt: Prisma.FieldRef<"Installment", 'DateTime'>;
     readonly updatedAt: Prisma.FieldRef<"Installment", 'DateTime'>;
 }

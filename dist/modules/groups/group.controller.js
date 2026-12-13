@@ -13,6 +13,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.GroupController = void 0;
+const openapi = require("@nestjs/swagger");
 const common_1 = require("@nestjs/common");
 const group_service_1 = require("./group.service");
 const jwt_auth_guard_1 = require("../../common/guards/jwt-auth.guard");
@@ -24,6 +25,7 @@ const invite_service_1 = require("./invite.service");
 const throttler_1 = require("@nestjs/throttler");
 const set_order_dto_1 = require("./dto/set-order.dto");
 const group_lifecycle_service_1 = require("./group-lifecycle.service");
+const swagger_1 = require("@nestjs/swagger");
 let GroupController = class GroupController {
     groupService;
     inviteService;
@@ -67,6 +69,7 @@ let GroupController = class GroupController {
 exports.GroupController = GroupController;
 __decorate([
     (0, common_1.Post)(),
+    openapi.ApiResponse({ status: 201 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
@@ -75,6 +78,7 @@ __decorate([
 ], GroupController.prototype, "create", null);
 __decorate([
     (0, common_1.Get)(),
+    openapi.ApiResponse({ status: 200, type: Object }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Query)()),
     __metadata("design:type", Function),
@@ -83,6 +87,7 @@ __decorate([
 ], GroupController.prototype, "listMine", null);
 __decorate([
     (0, common_1.Get)(":id"),
+    openapi.ApiResponse({ status: 200 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
@@ -92,6 +97,7 @@ __decorate([
 __decorate([
     (0, common_1.Post)(":id/invite"),
     (0, throttler_1.Throttle)({ default: { limit: 20, ttl: 60 * 60_000 } }),
+    openapi.ApiResponse({ status: 201 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
     __param(2, (0, common_1.Body)()),
@@ -101,6 +107,7 @@ __decorate([
 ], GroupController.prototype, "createInvite", null);
 __decorate([
     (0, common_1.Get)(":id/invite"),
+    openapi.ApiResponse({ status: 200 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
@@ -109,6 +116,7 @@ __decorate([
 ], GroupController.prototype, "listForHost", null);
 __decorate([
     (0, common_1.Get)(":id/board"),
+    openapi.ApiResponse({ status: 200 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
@@ -117,6 +125,7 @@ __decorate([
 ], GroupController.prototype, "board", null);
 __decorate([
     (0, common_1.Get)(":id/my-installments"),
+    openapi.ApiResponse({ status: 200 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
@@ -126,6 +135,7 @@ __decorate([
 __decorate([
     (0, common_1.Put)(":id/order"),
     (0, common_1.HttpCode)(200),
+    openapi.ApiResponse({ status: 200 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
     __param(2, (0, common_1.Body)()),
@@ -136,6 +146,7 @@ __decorate([
 __decorate([
     (0, common_1.Post)(":id/start"),
     (0, common_1.HttpCode)(200),
+    openapi.ApiResponse({ status: 200 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
@@ -145,6 +156,7 @@ __decorate([
 __decorate([
     (0, common_1.Post)(":id/cancel"),
     (0, common_1.HttpCode)(200),
+    openapi.ApiResponse({ status: 200 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
@@ -152,6 +164,8 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], GroupController.prototype, "cancel", null);
 exports.GroupController = GroupController = __decorate([
+    (0, swagger_1.ApiTags)("groups"),
+    (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.Controller)("groups"),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     __metadata("design:paramtypes", [group_service_1.GroupService,

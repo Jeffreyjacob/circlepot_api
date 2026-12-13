@@ -10,10 +10,14 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ResetPasswordDto = void 0;
+const openapi = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 class ResetPasswordDto {
     token;
     password;
+    static _OPENAPI_METADATA_FACTORY() {
+        return { token: { required: true, type: () => String, maxLength: 200 }, password: { required: true, type: () => String, minLength: 10, maxLength: 128 } };
+    }
 }
 exports.ResetPasswordDto = ResetPasswordDto;
 __decorate([

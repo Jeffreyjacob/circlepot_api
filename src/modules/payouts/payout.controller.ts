@@ -3,7 +3,10 @@ import { PayoutsService } from "./payout.service";
 import { JwtAuthGuard } from "../../common/guards/jwt-auth.guard";
 import { CurrentUser } from "../../common/decorators/current-user.decorator";
 import { getPayoutHistoryDto } from "./dto/payout.dto";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 
+@ApiTags("payouts")
+@ApiBearerAuth()
 @Controller("payouts")
 @UseGuards(JwtAuthGuard)
 export class PayoutController {

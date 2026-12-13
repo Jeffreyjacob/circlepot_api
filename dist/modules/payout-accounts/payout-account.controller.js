@@ -13,6 +13,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PayoutAccoutController = void 0;
+const openapi = require("@nestjs/swagger");
 const common_1 = require("@nestjs/common");
 const payout_account_service_1 = require("./payout-account.service");
 const jwt_auth_guard_1 = require("../../common/guards/jwt-auth.guard");
@@ -20,6 +21,7 @@ const current_user_decorator_1 = require("../../common/decorators/current-user.d
 const add_payout_account_dto_1 = require("./dto/add-payout-account.dto");
 const banks_service_1 = require("./banks.service");
 const throttler_1 = require("@nestjs/throttler");
+const swagger_1 = require("@nestjs/swagger");
 let PayoutAccoutController = class PayoutAccoutController {
     payoutAccoutService;
     bankService;
@@ -46,12 +48,14 @@ let PayoutAccoutController = class PayoutAccoutController {
 exports.PayoutAccoutController = PayoutAccoutController;
 __decorate([
     (0, common_1.Get)("bank"),
+    openapi.ApiResponse({ status: 200, type: [Object] }),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", void 0)
 ], PayoutAccoutController.prototype, "getBanks", null);
 __decorate([
     (0, common_1.Get)(),
+    openapi.ApiResponse({ status: 200 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
@@ -60,6 +64,7 @@ __decorate([
 __decorate([
     (0, common_1.Post)(),
     (0, throttler_1.Throttle)({ default: { limit: 40, ttl: 60 * 60_000 } }),
+    openapi.ApiResponse({ status: 201 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
@@ -69,6 +74,7 @@ __decorate([
 __decorate([
     (0, common_1.Patch)(":id/default"),
     (0, common_1.HttpCode)(200),
+    openapi.ApiResponse({ status: 200 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
@@ -78,6 +84,7 @@ __decorate([
 __decorate([
     (0, common_1.Delete)(":id"),
     (0, common_1.HttpCode)(204),
+    openapi.ApiResponse({ status: 204 }),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __param(1, (0, common_1.Param)("id", common_1.ParseUUIDPipe)),
     __metadata("design:type", Function),
@@ -85,6 +92,8 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], PayoutAccoutController.prototype, "remove", null);
 exports.PayoutAccoutController = PayoutAccoutController = __decorate([
+    (0, swagger_1.ApiTags)("payout-accounts"),
+    (0, swagger_1.ApiBearerAuth)(),
     (0, common_1.Controller)("payout-accounts"),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     __metadata("design:paramtypes", [payout_account_service_1.PayoutAccountsService,

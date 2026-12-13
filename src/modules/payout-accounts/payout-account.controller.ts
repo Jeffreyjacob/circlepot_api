@@ -16,7 +16,10 @@ import { CurrentUser } from "../../common/decorators/current-user.decorator";
 import { AddPayoutAccountDto } from "./dto/add-payout-account.dto";
 import { BankService } from "./banks.service";
 import { Throttle } from "@nestjs/throttler";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 
+@ApiTags("payout-accounts")
+@ApiBearerAuth()
 @Controller("payout-accounts")
 @UseGuards(JwtAuthGuard)
 export class PayoutAccoutController {

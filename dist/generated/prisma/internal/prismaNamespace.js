@@ -184,6 +184,8 @@ exports.InstallmentScalarFieldEnum = {
     dueAt: 'dueAt',
     status: 'status',
     paidAt: 'paidAt',
+    dueSoonReminderSentAt: 'dueSoonReminderSentAt',
+    overdueNoticeSentAt: 'overdueNoticeSentAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
 };
@@ -246,12 +248,13 @@ exports.SavingsGoalScalarFieldEnum = {
     userId: 'userId',
     name: 'name',
     targetKobo: 'targetKobo',
-    depositKobo: 'depositKobo',
     frequency: 'frequency',
     startDate: 'startDate',
     endDate: 'endDate',
     unlockRule: 'unlockRule',
     status: 'status',
+    targetReachedAt: 'targetReachedAt',
+    completedAt: 'completedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
 };
@@ -263,6 +266,8 @@ exports.SavingsDepositScalarFieldEnum = {
     dueAt: 'dueAt',
     status: 'status',
     paidAt: 'paidAt',
+    dueSoonReminderSentAt: 'dueSoonReminderSentAt',
+    overdueNoticeSentAt: 'overdueNoticeSentAt',
     createdAt: 'createdAt'
 };
 exports.SortOrder = {

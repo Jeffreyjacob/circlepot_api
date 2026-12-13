@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateGroupDto = void 0;
+const openapi = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const enums_1 = require("../../../generated/prisma/enums");
@@ -24,6 +25,9 @@ class CreateGroupDto {
     heldPercent;
     lateFeeKobo;
     acceptRules;
+    static _OPENAPI_METADATA_FACTORY() {
+        return { name: { required: true, type: () => String, minLength: 3, maxLength: 60 }, potKobo: { required: true, type: () => Number, minimum: 100000, maximum: 1000000000 }, seats: { required: true, type: () => Number, minimum: 2, maximum: 20 }, frequency: { required: true, enum: ["DAILY", "WEEKLY", "MONTHLY"] }, startDate: { required: true, type: () => String }, endDate: { required: true, type: () => String }, heldPercent: { required: true, type: () => Number, minimum: 35, maximum: 50 }, lateFeeKobo: { required: true, type: () => Number, minimum: 35, maximum: 50 }, acceptRules: { required: true, type: () => Boolean } };
+    }
 }
 exports.CreateGroupDto = CreateGroupDto;
 __decorate([

@@ -65,8 +65,9 @@ exports.LedgerType = {
 };
 exports.SavingsStatus = {
     ACTIVE: 'ACTIVE',
-    MATURED: 'MATURED',
-    WIDTHDRAWN: 'WIDTHDRAWN'
+    TARGET_REACHED: 'TARGET_REACHED',
+    COMPLETED: 'COMPLETED',
+    CANCELLED: 'CANCELLED'
 };
 exports.UnlockRule = {
     AT_END_DATE: 'AT_END_DATE',

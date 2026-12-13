@@ -146,6 +146,8 @@ export declare const InstallmentScalarFieldEnum: {
     readonly dueAt: "dueAt";
     readonly status: "status";
     readonly paidAt: "paidAt";
+    readonly dueSoonReminderSentAt: "dueSoonReminderSentAt";
+    readonly overdueNoticeSentAt: "overdueNoticeSentAt";
     readonly createdAt: "createdAt";
     readonly updatedAt: "updatedAt";
 };
@@ -213,12 +215,13 @@ export declare const SavingsGoalScalarFieldEnum: {
     readonly userId: "userId";
     readonly name: "name";
     readonly targetKobo: "targetKobo";
-    readonly depositKobo: "depositKobo";
     readonly frequency: "frequency";
     readonly startDate: "startDate";
     readonly endDate: "endDate";
     readonly unlockRule: "unlockRule";
     readonly status: "status";
+    readonly targetReachedAt: "targetReachedAt";
+    readonly completedAt: "completedAt";
     readonly createdAt: "createdAt";
     readonly updatedAt: "updatedAt";
 };
@@ -231,6 +234,8 @@ export declare const SavingsDepositScalarFieldEnum: {
     readonly dueAt: "dueAt";
     readonly status: "status";
     readonly paidAt: "paidAt";
+    readonly dueSoonReminderSentAt: "dueSoonReminderSentAt";
+    readonly overdueNoticeSentAt: "overdueNoticeSentAt";
     readonly createdAt: "createdAt";
 };
 export type SavingsDepositScalarFieldEnum = (typeof SavingsDepositScalarFieldEnum)[keyof typeof SavingsDepositScalarFieldEnum];

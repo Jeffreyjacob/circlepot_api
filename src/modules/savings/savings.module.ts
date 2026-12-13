@@ -1,14 +1,22 @@
 import { Module } from "@nestjs/common";
-import { PrismaService } from "../../infra/database/database.service";
 import { SavingService } from "./savings.service";
 import { SavingController } from "./savings.controller";
 import { SavingPaymentService } from "./savings-payments.service";
 import { SavingPayoutServices } from "./savings-payout.service";
 import { SavingReminderService } from "./savings-reminders.service";
+import { DatabaseModue } from "../../infra/database/database.modules";
+import { MailModule } from "../mail/mail.module";
+import { PaymentsModule } from "../payments/payments.module";
+import { PaystackModule } from "../../infra/paystack/paystack.module";
 
 @Module({
-  imports: [PrismaService],
-  providers: [SavingService, SavingPaymentService, SavingPayoutServices],
+  imports: [DatabaseModue, MailModule, PaymentsModule, PaystackModule],
+  providers: [
+    SavingService,
+    SavingPaymentService,
+    SavingPayoutServices,
+    SavingReminderService,
+  ],
   controllers: [SavingController],
   exports: [SavingReminderService],
 })

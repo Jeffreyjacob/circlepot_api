@@ -185,12 +185,12 @@ export type PaymentOrderByWithRelationInput = {
 };
 export type PaymentWhereUniqueInput = Prisma.AtLeast<{
     id?: string;
+    reference?: string;
     providerTransactionId?: string;
     AND?: Prisma.PaymentWhereInput | Prisma.PaymentWhereInput[];
     OR?: Prisma.PaymentWhereInput[];
     NOT?: Prisma.PaymentWhereInput | Prisma.PaymentWhereInput[];
     installmentId?: Prisma.StringNullableFilter<"Payment"> | string | null;
-    reference?: Prisma.StringFilter<"Payment"> | string;
     amountKobo?: Prisma.IntFilter<"Payment"> | number;
     status?: Prisma.EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus;
     savingsDepositId?: Prisma.StringNullableFilter<"Payment"> | string | null;
@@ -200,7 +200,7 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
     updatedAt?: Prisma.DateTimeFilter<"Payment"> | Date | string;
     installment?: Prisma.XOR<Prisma.InstallmentNullableScalarRelationFilter, Prisma.InstallmentWhereInput> | null;
     savingsDeposit?: Prisma.XOR<Prisma.SavingsDepositNullableScalarRelationFilter, Prisma.SavingsDepositWhereInput> | null;
-}, "id" | "providerTransactionId">;
+}, "id" | "reference" | "providerTransactionId">;
 export type PaymentOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
     installmentId?: Prisma.SortOrderInput | Prisma.SortOrder;

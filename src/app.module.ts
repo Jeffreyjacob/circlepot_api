@@ -45,6 +45,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     CyclesModule,
     PayoutsModule,
     SavingModule,
+    HealthModule,
   ],
   controllers: [AppController],
   providers: [AppService],

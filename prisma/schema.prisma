@@ -358,7 +358,7 @@ model LedgerEntry {
 
   group      Group?       @relation(fields: [groupId], references: [id])
   user       User         @relation(fields: [userId], references: [id])
-  savingGoal SavingsGoal? @relation(fields: [savingsGoalId], references: [id])
+  savingsGoal SavingsGoal? @relation(fields: [savingsGoalId], references: [id])
 
   @@index([groupId])
   @@index([userId])
@@ -397,7 +397,7 @@ model SavingsDeposit {
   status     InstallmentStatus @default(PENDING)
   paidAt     DateTime?
   dueSoonReminderSentAt  DateTime?
-  overdueNotifceSentAt   DateTime?
+  overdueNoticeSentAt   DateTime?
   createdAt  DateTime          @default(now())
 
   goal     SavingsGoal @relation(fields: [goalId], references: [id])

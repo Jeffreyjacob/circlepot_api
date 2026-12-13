@@ -11,7 +11,10 @@ import { PaymentService } from "./payments.service";
 import { CurrentUser } from "../../common/decorators/current-user.decorator";
 import { ReferenceParams } from "./dto/reference.params";
 import { Throttle } from "@nestjs/throttler";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 
+@ApiTags("payments")
+@ApiBearerAuth()
 @Controller("payments")
 @UseGuards(JwtAuthGuard)
 export class PaymentsController {

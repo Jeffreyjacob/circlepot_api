@@ -1,9 +1,10 @@
-import { Logger } from "@nestjs/common";
+import { Injectable, Logger } from "@nestjs/common";
 import { PrismaService } from "../../infra/database/database.service";
 import { InstallmentStatus, SavingsStatus } from "../../generated/prisma/enums";
 import { MailQueueService } from "../mail/mail.queue.service";
 import { ConfigService } from "@nestjs/config";
 
+@Injectable()
 export class SavingReminderService {
   private readonly logger = new Logger(SavingReminderService.name);
 
@@ -109,7 +110,7 @@ export class SavingReminderService {
         },
         status: InstallmentStatus.OVERDUE,
         paidAt: null,
-        overdueNotifceSentAt: null,
+        overdueNoticeSentAt: null,
       },
       orderBy: { dueAt: "asc" },
       take: 50,
@@ -139,10 +140,10 @@ export class SavingReminderService {
           id: sd.id,
           status: InstallmentStatus.OVERDUE,
           paidAt: null,
-          overdueNotifceSentAt: null,
+          overdueNoticeSentAt: null,
         },
         data: {
-          overdueNotifceSentAt: new Date(),
+          overdueNoticeSentAt: new Date(),
         },
       });
 
@@ -166,7 +167,7 @@ export class SavingReminderService {
             id: sd.id,
           },
           data: {
-            overdueNotifceSentAt: null,
+            overdueNoticeSentAt: null,
           },
         });
         const reason = error instanceof Error ? error.message : String(error);

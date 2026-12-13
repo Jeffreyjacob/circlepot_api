@@ -303,7 +303,7 @@ export type PayoutCreateInput = {
     id?: string;
     type: $Enums.PayoutType;
     amountKobo: number;
-    heldKobo: number;
+    heldKobo?: number;
     status?: $Enums.PayoutStatus;
     reference: string;
     providerTransferCode?: string | null;
@@ -323,7 +323,7 @@ export type PayoutUncheckedCreateInput = {
     membershipId?: string | null;
     payoutAccountId: string;
     amountKobo: number;
-    heldKobo: number;
+    heldKobo?: number;
     status?: $Enums.PayoutStatus;
     reference: string;
     providerTransferCode?: string | null;
@@ -374,7 +374,7 @@ export type PayoutCreateManyInput = {
     membershipId?: string | null;
     payoutAccountId: string;
     amountKobo: number;
-    heldKobo: number;
+    heldKobo?: number;
     status?: $Enums.PayoutStatus;
     reference: string;
     providerTransferCode?: string | null;
@@ -654,7 +654,7 @@ export type PayoutCreateWithoutPayoutAccountInput = {
     id?: string;
     type: $Enums.PayoutType;
     amountKobo: number;
-    heldKobo: number;
+    heldKobo?: number;
     status?: $Enums.PayoutStatus;
     reference: string;
     providerTransferCode?: string | null;
@@ -672,7 +672,7 @@ export type PayoutUncheckedCreateWithoutPayoutAccountInput = {
     cycleId?: string | null;
     membershipId?: string | null;
     amountKobo: number;
-    heldKobo: number;
+    heldKobo?: number;
     status?: $Enums.PayoutStatus;
     reference: string;
     providerTransferCode?: string | null;
@@ -727,7 +727,7 @@ export type PayoutCreateWithoutMembershipInput = {
     id?: string;
     type: $Enums.PayoutType;
     amountKobo: number;
-    heldKobo: number;
+    heldKobo?: number;
     status?: $Enums.PayoutStatus;
     reference: string;
     providerTransferCode?: string | null;
@@ -745,7 +745,7 @@ export type PayoutUncheckedCreateWithoutMembershipInput = {
     cycleId?: string | null;
     payoutAccountId: string;
     amountKobo: number;
-    heldKobo: number;
+    heldKobo?: number;
     status?: $Enums.PayoutStatus;
     reference: string;
     providerTransferCode?: string | null;
@@ -780,7 +780,7 @@ export type PayoutCreateWithoutCycleInput = {
     id?: string;
     type: $Enums.PayoutType;
     amountKobo: number;
-    heldKobo: number;
+    heldKobo?: number;
     status?: $Enums.PayoutStatus;
     reference: string;
     providerTransferCode?: string | null;
@@ -798,7 +798,7 @@ export type PayoutUncheckedCreateWithoutCycleInput = {
     membershipId?: string | null;
     payoutAccountId: string;
     amountKobo: number;
-    heldKobo: number;
+    heldKobo?: number;
     status?: $Enums.PayoutStatus;
     reference: string;
     providerTransferCode?: string | null;
@@ -833,7 +833,7 @@ export type PayoutCreateWithoutSavingsGoalInput = {
     id?: string;
     type: $Enums.PayoutType;
     amountKobo: number;
-    heldKobo: number;
+    heldKobo?: number;
     status?: $Enums.PayoutStatus;
     reference: string;
     providerTransferCode?: string | null;
@@ -852,7 +852,7 @@ export type PayoutUncheckedCreateWithoutSavingsGoalInput = {
     membershipId?: string | null;
     payoutAccountId: string;
     amountKobo: number;
-    heldKobo: number;
+    heldKobo?: number;
     status?: $Enums.PayoutStatus;
     reference: string;
     providerTransferCode?: string | null;
@@ -888,7 +888,7 @@ export type PayoutCreateManyPayoutAccountInput = {
     cycleId?: string | null;
     membershipId?: string | null;
     amountKobo: number;
-    heldKobo: number;
+    heldKobo?: number;
     status?: $Enums.PayoutStatus;
     reference: string;
     providerTransferCode?: string | null;
@@ -952,7 +952,7 @@ export type PayoutCreateManyMembershipInput = {
     cycleId?: string | null;
     payoutAccountId: string;
     amountKobo: number;
-    heldKobo: number;
+    heldKobo?: number;
     status?: $Enums.PayoutStatus;
     reference: string;
     providerTransferCode?: string | null;
@@ -1016,7 +1016,7 @@ export type PayoutCreateManyCycleInput = {
     membershipId?: string | null;
     payoutAccountId: string;
     amountKobo: number;
-    heldKobo: number;
+    heldKobo?: number;
     status?: $Enums.PayoutStatus;
     reference: string;
     providerTransferCode?: string | null;
@@ -1081,7 +1081,7 @@ export type PayoutCreateManySavingsGoalInput = {
     membershipId?: string | null;
     payoutAccountId: string;
     amountKobo: number;
-    heldKobo: number;
+    heldKobo?: number;
     status?: $Enums.PayoutStatus;
     reference: string;
     providerTransferCode?: string | null;
