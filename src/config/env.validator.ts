@@ -75,6 +75,9 @@ export class EnvironmentVariables {
   @Min(1)
   REFRESH_TTL_DAYS!: number;
 
+  @IsInt()
+  ENGINE_TICK_MS!: number;
+
   @Matches(/^sk_(test|live)_[A-Za-z0-9]+$/)
   PAYSTACK_SECRET_KEY!: string;
 }
