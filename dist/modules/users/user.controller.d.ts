@@ -5,10 +5,10 @@ export declare class UsersController {
     me(user: {
         id: string;
     }): Promise<{
-        name: string;
         id: string;
         email: string;
-        createdAt: Date;
+        name: string;
         emailVerifiedAt: Date | null;
+        createdAt: Date;
     }>;
 }
