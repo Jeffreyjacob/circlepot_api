@@ -47,8 +47,8 @@ export class CreateGroupDto {
   heldPercent!: number;
 
   @IsInt()
-  @Min(35)
-  @Max(50)
+  @Min(0)
+  @Max(500000)
   lateFeeKobo!: number;
 
   @IsBoolean()

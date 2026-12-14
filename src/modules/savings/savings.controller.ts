@@ -16,7 +16,9 @@ import { SavingListDto } from "./dto/list-goals.dto";
 import { SavingPaymentService } from "./savings-payments.service";
 import { ReferenceParams } from "../payments/dto/reference.params";
 import { SavingPayoutServices } from "./savings-payout.service";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 
+@ApiTags("savings")
 @Controller("savings")
 @UseGuards(JwtAuthGuard)
 export class SavingController {
@@ -26,6 +28,7 @@ export class SavingController {
     private readonly savingPayoutService: SavingPayoutServices
   ) {}
 
+  @ApiBearerAuth()
   @Post()
   createSavingGoal(
     @CurrentUser() user: { id: string },
@@ -34,6 +37,7 @@ export class SavingController {
     return this.savingService.createSavingGoal(user.id, dto);
   }
 
+  @ApiBearerAuth()
   @Get()
   getSavingGoals(
     @CurrentUser() user: { id: string },
@@ -42,6 +46,7 @@ export class SavingController {
     return this.savingService.getSaving(user.id, query);
   }
 
+  @ApiBearerAuth()
   @Get(":id")
   getSavingById(
     @CurrentUser() user: { id: string },
@@ -50,7 +55,8 @@ export class SavingController {
     return this.savingService.getSavingId(user.id, id);
   }
 
-  @Post("/initiate")
+  @ApiBearerAuth()
+  @Post(":id/deposits/:depositId/pay")
   initiate(
     @CurrentUser() user: { id: string },
     @Param("id", ParseUUIDPipe) id: string,
@@ -59,11 +65,13 @@ export class SavingController {
     return this.savingPaymentService.initiate(user.id, id, depositId);
   }
 
+  @ApiBearerAuth()
   @Post(":reference/verify")
   confirmReference(@Param() params: ReferenceParams) {
     return this.savingPaymentService.confirmReference(params.reference);
   }
 
+  @ApiBearerAuth()
   @Post(":id/withdraw")
   withdraw(
     @CurrentUser() user: { id: string },
