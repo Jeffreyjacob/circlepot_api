@@ -13,6 +13,7 @@ const swagger_1 = require("@nestjs/swagger");
 async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule, {
         rawBody: true,
+        instrument: app_module_1.ObserveInstrument,
     });
     const config = app.get(config_1.ConfigService);
     if (config.get("NODE_ENV") === "production") {

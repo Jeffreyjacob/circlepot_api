@@ -26,7 +26,7 @@ class CreateGroupDto {
     lateFeeKobo;
     acceptRules;
     static _OPENAPI_METADATA_FACTORY() {
-        return { name: { required: true, type: () => String, minLength: 3, maxLength: 60 }, potKobo: { required: true, type: () => Number, minimum: 100000, maximum: 1000000000 }, seats: { required: true, type: () => Number, minimum: 2, maximum: 20 }, frequency: { required: true, enum: ["DAILY", "WEEKLY", "MONTHLY"] }, startDate: { required: true, type: () => String }, endDate: { required: true, type: () => String }, heldPercent: { required: true, type: () => Number, minimum: 35, maximum: 50 }, lateFeeKobo: { required: true, type: () => Number, minimum: 35, maximum: 50 }, acceptRules: { required: true, type: () => Boolean } };
+        return { name: { required: true, type: () => String, minLength: 3, maxLength: 60 }, potKobo: { required: true, type: () => Number, minimum: 100000, maximum: 1000000000 }, seats: { required: true, type: () => Number, minimum: 2, maximum: 20 }, frequency: { required: true, enum: ["DAILY", "WEEKLY", "MONTHLY"] }, startDate: { required: true, type: () => String }, endDate: { required: true, type: () => String }, heldPercent: { required: true, type: () => Number, minimum: 35, maximum: 50 }, lateFeeKobo: { required: true, type: () => Number, minimum: 0, maximum: 500000 }, acceptRules: { required: true, type: () => Boolean } };
     }
 }
 exports.CreateGroupDto = CreateGroupDto;
@@ -69,8 +69,8 @@ __decorate([
 ], CreateGroupDto.prototype, "heldPercent", void 0);
 __decorate([
     (0, class_validator_1.IsInt)(),
-    (0, class_validator_1.Min)(35),
-    (0, class_validator_1.Max)(50),
+    (0, class_validator_1.Min)(0),
+    (0, class_validator_1.Max)(500000),
     __metadata("design:type", Number)
 ], CreateGroupDto.prototype, "lateFeeKobo", void 0);
 __decorate([

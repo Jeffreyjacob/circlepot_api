@@ -59,9 +59,10 @@ export class AuthController {
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response
   ) {
-    const raw: unknown = req.cookies?.[REFRESH_COOKIE];
-    if (typeof raw !== "string" && raw) throw new UnauthorizedException();
-
+    const raw = req.cookies?.[REFRESH_COOKIE];
+    if (typeof raw !== "string" || !raw) {
+      throw new UnauthorizedException();
+    }
     const session = await this.authService.refresh(raw as string);
     this.setRefreshCookie(res, session.refreshToken, session.refreshExpiresAt);
     return { accessToken: session.accessToken };

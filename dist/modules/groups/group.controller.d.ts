@@ -15,66 +15,66 @@ export declare class GroupController {
     }, dto: CreateGroupDto): Promise<{
         cycleAmountKobo: number;
         installmentsPerCycle: number;
-        id: string;
         name: string;
+        id: string;
         createdAt: Date;
-        hostId: string;
+        _count: {
+            members: number;
+        };
         potKobo: number;
         seats: number;
         frequency: import("../../generated/prisma/enums").Frequency;
         startDate: Date;
         endDate: Date;
         heldPercent: number;
+        hostId: string;
         lateFreeKobo: number;
         status: import("../../generated/prisma/enums").GroupStatus;
-        _count: {
-            members: number;
-        };
     }>;
     listMine(user: {
         id: string;
     }, query: ListGroupsQueryDto): import("../../generated/prisma/internal/prismaNamespace").PrismaPromise<{
-        id: string;
         name: string;
+        id: string;
         createdAt: Date;
-        hostId: string;
+        _count: {
+            members: number;
+        };
         potKobo: number;
         seats: number;
         frequency: import("../../generated/prisma/enums").Frequency;
         startDate: Date;
         endDate: Date;
         heldPercent: number;
+        hostId: string;
         lateFreeKobo: number;
         status: import("../../generated/prisma/enums").GroupStatus;
-        _count: {
-            members: number;
-        };
     }[]>;
     getForMember(user: {
         id: string;
     }, id: string): Promise<{
-        id: string;
         name: string;
+        id: string;
         createdAt: Date;
-        hostId: string;
+        _count: {
+            members: number;
+        };
         potKobo: number;
         seats: number;
         frequency: import("../../generated/prisma/enums").Frequency;
         startDate: Date;
         endDate: Date;
         heldPercent: number;
+        hostId: string;
         lateFreeKobo: number;
         status: import("../../generated/prisma/enums").GroupStatus;
-        _count: {
-            members: number;
-        };
         members: {
+            user: {
+                name: string;
+                id: string;
+            };
             id: string;
             payoutOrder: number | null;
-            user: {
-                id: string;
-                name: string;
-            };
         }[];
     }>;
     createInvite(user: {
@@ -89,8 +89,8 @@ export declare class GroupController {
     }, id: string): Promise<{
         id: string;
         email: string;
-        createdAt: Date;
         expiresAt: Date;
+        createdAt: Date;
         acceptedAt: Date | null;
         declinedAt: Date | null;
     }[]>;

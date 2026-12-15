@@ -45,8 +45,9 @@ let AuthController = class AuthController {
     }
     async refresh(req, res) {
         const raw = req.cookies?.[REFRESH_COOKIE];
-        if (typeof raw !== "string" && raw)
+        if (typeof raw !== "string" || !raw) {
             throw new common_1.UnauthorizedException();
+        }
         const session = await this.authService.refresh(raw);
         this.setRefreshCookie(res, session.refreshToken, session.refreshExpiresAt);
         return { accessToken: session.accessToken };
