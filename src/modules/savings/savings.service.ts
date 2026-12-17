@@ -32,7 +32,7 @@ export class SavingService {
   async createSavingGoal(userId: string, data: CreateSavingGoalDto) {
     if (data.unlockRule !== UnlockRule.AT_TARGET) {
       throw new BadRequestException(
-        "Only withdraw at target goals are supported for now"
+        "Only withdraw-at-target goals are supported for now"
       );
     }
 
@@ -40,7 +40,7 @@ export class SavingService {
     const endDate = new Date(data.endDate);
 
     if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) {
-      throw new BadRequestException("start and end dates must be valid dates");
+      throw new BadRequestException("Start and end dates must be valid dates");
     }
 
     const now = new Date();
@@ -49,7 +49,7 @@ export class SavingService {
     );
 
     if (startDate.getTime() < todayUtc.getTime()) {
-      throw new BadRequestException("start date can't be the past");
+      throw new BadRequestException("Start date can't be in the past");
     }
 
     const durationDays = Math.floor(
@@ -57,12 +57,12 @@ export class SavingService {
     );
 
     if (durationDays > MAX_DURATION_DAYS) {
-      throw new BadRequestException("a goal can last at most 5 years");
+      throw new BadRequestException("A goal can last at most 5 years");
     }
 
     if (startDate.getTime() >= endDate.getTime()) {
       throw new BadRequestException(
-        "start date must not be greater than end date"
+        "Start date must not be after end date"
       );
     }
 
@@ -72,7 +72,7 @@ export class SavingService {
       },
     });
 
-    if (!user) throw new NotFoundException("unable to find user");
+    if (!user) throw new NotFoundException("User not found");
 
     const payoutAccount = await this.prisma.payoutAccount.findFirst({
       where: {
@@ -87,7 +87,7 @@ export class SavingService {
 
     if (!payoutAccount)
       throw new BadRequestException(
-        "you have not default payout account, Please add one"
+        "You have no default payout account. Please add one."
       );
 
     let schedule;
@@ -256,7 +256,7 @@ export class SavingService {
       },
     });
 
-    if (!goals) throw new NotFoundException("unable to find saving goal");
+    if (!goals) throw new NotFoundException("Savings goal not found");
 
     const paidKobo = goals.deposit
       .filter((d) => d.status === InstallmentStatus.PAID)

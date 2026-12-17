@@ -5,9 +5,10 @@ import { InstallmentsController } from "./installment.controller";
 import { PaymentsController } from "./payment.controller";
 import { PaymentService } from "./payments.service";
 import { PaymentConfirmationService } from "./payment-confirmation.service";
+import { SavingModule } from "../savings/savings.module";
 
 @Module({
-  imports: [DatabaseModue, PaystackModule],
+  imports: [DatabaseModue, PaystackModule, SavingModule],
   controllers: [InstallmentsController, PaymentsController],
   providers: [PaymentService, PaymentConfirmationService],
   exports: [PaymentConfirmationService],

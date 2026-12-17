@@ -3,6 +3,7 @@ import { WEBHOOK_QUEUE } from "./webhooks.constants";
 import { Logger } from "@nestjs/common";
 import { PrismaService } from "../../infra/database/database.service";
 import { PaymentConfirmationService } from "../payments/payment-confirmation.service";
+import { SavingPaymentService } from "../savings/savings-payments.service";
 import { Job } from "bullmq";
 import { WebhookStatus } from "../../generated/prisma/enums";
 import { PayoutsService } from "../payouts/payout.service";
@@ -19,6 +20,7 @@ export class WebhooksProcessor extends WorkerHost {
   constructor(
     private readonly prisma: PrismaService,
     private readonly confirmation: PaymentConfirmationService,
+    private readonly savingsConfirmation: SavingPaymentService,
     private readonly payoutService: PayoutsService
   ) {
     super();
@@ -75,7 +77,13 @@ export class WebhooksProcessor extends WorkerHost {
       case "charge.success": {
         const reference = payload.data?.reference;
         if (typeof reference !== "string") return;
-        const outcome = await this.confirmation.confirmReference(reference);
+        const payment = await this.prisma.payment.findUnique({
+          where: { reference },
+          select: { savingsDepositId: true },
+        });
+        const outcome = payment?.savingsDepositId
+          ? await this.savingsConfirmation.confirmReference(reference)
+          : await this.confirmation.confirmReference(reference);
         this.logger.log(`charge.success handled: ${outcome}`);
         if (outcome === "not_paid_yet") {
           throw new Error(

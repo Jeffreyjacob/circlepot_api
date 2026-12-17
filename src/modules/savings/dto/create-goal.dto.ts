@@ -31,7 +31,7 @@ export class CreateSavingGoalDto {
   startDate!: string;
 
   @Matches(DATE_ONLY, {
-    message: "startDate must look like 2027-01-31",
+    message: "endDate must look like 2027-06-30",
   })
   endDate!: string;
 

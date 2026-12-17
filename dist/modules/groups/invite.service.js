@@ -91,7 +91,7 @@ let InviteService = class InviteService {
             potKobo: group.potKobo,
             seats: group.seats,
             frequency: group.frequency,
-            url: `${this.config.getOrThrow("FRONTEND_URL")}/invites`,
+            url: `${this.config.getOrThrow("FRONTEND_URL")}/app/invites`,
         });
         return invite;
     }

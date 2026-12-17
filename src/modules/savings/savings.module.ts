@@ -6,11 +6,10 @@ import { SavingPayoutServices } from "./savings-payout.service";
 import { SavingReminderService } from "./savings-reminders.service";
 import { DatabaseModue } from "../../infra/database/database.modules";
 import { MailModule } from "../mail/mail.module";
-import { PaymentsModule } from "../payments/payments.module";
 import { PaystackModule } from "../../infra/paystack/paystack.module";
 
 @Module({
-  imports: [DatabaseModue, MailModule, PaymentsModule, PaystackModule],
+  imports: [DatabaseModue, MailModule, PaystackModule],
   providers: [
     SavingService,
     SavingPaymentService,
@@ -18,6 +17,6 @@ import { PaystackModule } from "../../infra/paystack/paystack.module";
     SavingReminderService,
   ],
   controllers: [SavingController],
-  exports: [SavingReminderService],
+  exports: [SavingReminderService, SavingPaymentService],
 })
 export class SavingModule {}

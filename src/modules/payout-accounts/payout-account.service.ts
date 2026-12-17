@@ -33,6 +33,7 @@ const view = (a: {
   accountNumber: string;
   accountName: string;
   isDefault: boolean;
+  recipientCode?: string | null;
 }) => ({
   id: a.id,
   bankName: a.bankName,
@@ -40,6 +41,7 @@ const view = (a: {
   accountNumber: mask(a.accountNumber),
   accountName: a.accountName,
   isDefault: a.isDefault,
+  readyForPayout: Boolean(a.recipientCode),
 });
 
 const logger = new Logger("Paystack");
@@ -89,7 +91,7 @@ export class PayoutAccountsService {
     });
     if (existing >= MAX_ACCOUNT) {
       throw new ConflictException(
-        `You can save up to  ${MAX_ACCOUNT} payout accounts`
+        `You can save up to ${MAX_ACCOUNT} payout accounts`
       );
     }
 
@@ -199,16 +201,32 @@ export class PayoutAccountsService {
     }
 
     try {
+      await this.prisma.$transaction(async (tx) => {
+        await tx.payoutAccount.delete({ where: { id: account.id } });
+
+        if (account.isDefault) {
+          const next = await tx.payoutAccount.findFirst({
+            where: { userId },
+            orderBy: { createdAt: "asc" },
+          });
+          if (next) {
+            await tx.payoutAccount.update({
+              where: { id: next.id },
+              data: { isDefault: true },
+            });
+          }
+        }
+      });
     } catch (error: any) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === "P2003"
+        (error.code === "P2003" || error.code === "P2014")
       ) {
         throw new ConflictException(
           "This account has payout history and cannot be deleted"
         );
-        throw error;
       }
+      throw error;
     }
   }
 }

@@ -15,6 +15,7 @@ export declare class PayoutAccountsService {
         accountNumber: string;
         accountName: string;
         isDefault: boolean;
+        readyForPayout: boolean;
     }>;
     listMine(userId: string): Promise<{
         id: string;
@@ -23,6 +24,7 @@ export declare class PayoutAccountsService {
         accountNumber: string;
         accountName: string;
         isDefault: boolean;
+        readyForPayout: boolean;
     }[]>;
     setDefault(userId: string, id: string): Promise<{
         id: string;
@@ -31,6 +33,7 @@ export declare class PayoutAccountsService {
         accountNumber: string;
         accountName: string;
         isDefault: boolean;
+        readyForPayout: boolean;
     }[]>;
     remove(userId: string, id: string): Promise<void>;
 }

@@ -15,6 +15,7 @@ export declare class PayoutAccoutController {
         accountNumber: string;
         accountName: string;
         isDefault: boolean;
+        readyForPayout: boolean;
     }[]>;
     add(user: {
         id: string;
@@ -25,6 +26,7 @@ export declare class PayoutAccoutController {
         accountNumber: string;
         accountName: string;
         isDefault: boolean;
+        readyForPayout: boolean;
     }>;
     setDefault(user: {
         id: string;
@@ -35,6 +37,7 @@ export declare class PayoutAccoutController {
         accountNumber: string;
         accountName: string;
         isDefault: boolean;
+        readyForPayout: boolean;
     }[]>;
     remove(user: {
         id: string;

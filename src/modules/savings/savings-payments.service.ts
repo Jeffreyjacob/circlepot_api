@@ -111,7 +111,7 @@ export class SavingPaymentService {
       FOR UPDATE OF i
       `;
 
-      if (locked.length === 0) throw new NotFoundException("deposit not found");
+      if (locked.length === 0) throw new NotFoundException("Deposit not found");
 
       const deposit = await tx.savingsDeposit.findUniqueOrThrow({
         where: { id: depositId, goalId },
@@ -130,16 +130,16 @@ export class SavingPaymentService {
 
       if (deposit.goal.status !== SavingsStatus.ACTIVE) {
         throw new ConflictException(
-          "this saving goal is not running, saving is complete, cancelled or target has been reached"
+          "This savings goal is not active. It is complete, cancelled, or the target was reached."
         );
       }
 
       if (deposit.status === InstallmentStatus.PAID) {
-        throw new ConflictException("this deposit is already paid");
+        throw new ConflictException("This deposit is already paid");
       }
 
       if (deposit.goal.startDate > new Date()) {
-        throw new ConflictException("this saving goal has not yet started");
+        throw new ConflictException("This savings goal has not started yet");
       }
 
       const amountKobo = deposit.amountKobo;
@@ -201,12 +201,18 @@ export class SavingPaymentService {
     });
   }
 
-  async confirmReference(reference: string): Promise<ConfirmOutCome> {
+  async confirmReference(
+    reference: string,
+    userId?: string
+  ): Promise<ConfirmOutCome> {
     let verified;
     try {
       verified = await this.paystack.verifyTransaction(reference);
     } catch (error: any) {
-      if (error instanceof PaystackApiError && error.httpStatus === 404) {
+      if (
+        error instanceof PaystackApiError &&
+        (error.httpStatus === 404 || error.httpStatus === 400)
+      ) {
         return "unknown_reference";
       }
       throw error;
@@ -217,6 +223,7 @@ export class SavingPaymentService {
         const found = await tx.payment.findFirst({
           where: {
             reference,
+            ...(userId ? { savingsDeposit: { goal: { userId } } } : {}),
           },
           include: {
             savingsDeposit: {

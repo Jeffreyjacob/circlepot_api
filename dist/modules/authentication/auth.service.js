@@ -149,7 +149,7 @@ let AuthService = class AuthService {
     }
     async forgetPassword(email) {
         const reply = {
-            message: "if an account exists for that email, we sent a reset link.",
+            message: "If an account exists for that email, we sent a reset link.",
         };
         const user = await this.prisma.user.findFirst({ where: { email } });
         if (!user)
@@ -198,7 +198,7 @@ let AuthService = class AuthService {
                 data: { usedAt: now },
             });
             if (claimed.count !== 1)
-                throw new common_1.BadRequestException("this link is invalid or has expired");
+                throw new common_1.BadRequestException("This link is invalid or has expired");
             const record = await tx.passwordResetToken.findUniqueOrThrow({
                 where: { tokenHash },
             });

@@ -14,6 +14,7 @@ import {
 } from "../../generated/prisma/enums";
 import { randomUUID } from "crypto";
 import { translate } from "../payout-accounts/payout-account.service";
+import { SavingPaymentService } from "../savings/savings-payments.service";
 
 const REUSE_WINDOW_MS = 25 * 60 * 1000;
 
@@ -39,7 +40,8 @@ export class PaymentService {
     private readonly prisma: PrismaService,
     private readonly paystack: Paystackclient,
     private readonly config: ConfigService,
-    private readonly confirmation: PaymentConfirmationService
+    private readonly confirmation: PaymentConfirmationService,
+    private readonly savingConfirmation: SavingPaymentService
   ) {}
 
   async initiate(userId: string, installmentId: string) {
@@ -119,7 +121,7 @@ export class PaymentService {
       }
 
       if (installment.status === InstallmentStatus.PAID) {
-        throw new ConflictException("Thi installment is already paid");
+        throw new ConflictException("This installment is already paid");
       }
 
       if (installment.cycle.startsAt > new Date()) {
@@ -150,7 +152,7 @@ export class PaymentService {
           };
         }
 
-        throw new ConflictException("A payment is being prepated. Try again");
+        throw new ConflictException("A payment is being prepared. Try again.");
       }
 
       const reference = `cp-${randomUUID()}`;
@@ -174,25 +176,49 @@ export class PaymentService {
     });
   }
 
-  async getStatus(userId: string, reference: string) {
+  private async findOwned(userId: string, reference: string) {
     const payment = await this.prisma.payment.findFirst({
-      where: { reference, installment: { membership: { userId } } },
+      where: {
+        reference,
+        OR: [
+          { installment: { membership: { userId } } },
+          { savingsDeposit: { goal: { userId } } },
+        ],
+      },
       select: {
+        id: true,
         reference: true,
         status: true,
         amountKobo: true,
         paidAt: true,
         installmentId: true,
+        savingsDepositId: true,
+        savingsDeposit: {
+          select: {
+            sequence: true,
+            goal: { select: { id: true, name: true } },
+          },
+        },
       },
     });
-    if (!payment) throw new NotFoundException("payment not found");
+    if (!payment) throw new NotFoundException("Payment not found");
+    return payment;
+  }
+
+  async getStatus(userId: string, reference: string) {
+    const { savingsDepositId, ...payment } = await this.findOwned(
+      userId,
+      reference
+    );
     return payment;
   }
 
   async verify(userId: string, reference: string) {
-    await this.getStatus(userId, reference);
+    const payment = await this.findOwned(userId, reference);
     try {
-      const outcome = await this.confirmation.confirmReference(reference);
+      const outcome = payment.savingsDepositId
+        ? await this.savingConfirmation.confirmReference(reference)
+        : await this.confirmation.confirmReference(reference);
       return { outcome, payment: await this.getStatus(userId, reference) };
     } catch (error: any) {
       translate(error, "We could not check this payment");
@@ -201,10 +227,16 @@ export class PaymentService {
 
   listMine(userId: string) {
     return this.prisma.payment.findMany({
-      where: { installment: { membership: { userId } } },
+      where: {
+        OR: [
+          { installment: { membership: { userId } } },
+          { savingsDeposit: { goal: { userId } } },
+        ],
+      },
       orderBy: { createdAt: "desc" },
       take: 50,
       select: {
+        id: true,
         reference: true,
         status: true,
         amountKobo: true,
@@ -219,6 +251,12 @@ export class PaymentService {
                 group: { select: { id: true, name: true } },
               },
             },
+          },
+        },
+        savingsDeposit: {
+          select: {
+            sequence: true,
+            goal: { select: { id: true, name: true } },
           },
         },
       },

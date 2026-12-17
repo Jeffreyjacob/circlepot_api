@@ -80,7 +80,7 @@ export class GroupService {
 
     if (dto.lateFeeKobo > schedule.cycleAmountKobo) {
       throw new BadRequestException(
-        "late free cannot be larger than on cycle payment"
+        "Late fee cannot be larger than one cycle payment"
       );
     }
 
@@ -258,25 +258,23 @@ export class GroupService {
         >();
 
         for (const i of c.installments) {
-          if (i.status === InstallmentStatus.PAID) {
-            const s = stats.get(i.membershipId) ?? {
-              paid: 0,
-              total: 0,
-              paidKobo: 0,
-              owedKobo: 0,
-              overdue: false,
-            };
+          const s = stats.get(i.membershipId) ?? {
+            paid: 0,
+            total: 0,
+            paidKobo: 0,
+            owedKobo: 0,
+            overdue: false,
+          };
 
-            s.total += 1;
-            if (i.status === InstallmentStatus.PAID) {
-              s.paid += 1;
-              s.paidKobo += i.amountKobo;
-            } else {
-              s.owedKobo += i.amountKobo;
-              if (i.status === InstallmentStatus.OVERDUE) s.overdue = true;
-            }
-            stats.set(i.membershipId, s);
+          s.total += 1;
+          if (i.status === InstallmentStatus.PAID) {
+            s.paid += 1;
+            s.paidKobo += i.amountKobo;
+          } else {
+            s.owedKobo += i.amountKobo;
+            if (i.status === InstallmentStatus.OVERDUE) s.overdue = true;
           }
+          stats.set(i.membershipId, s);
         }
 
         const collectedKobo = [...stats.values()].reduce(

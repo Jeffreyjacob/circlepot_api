@@ -26,6 +26,7 @@ const view = (a) => ({
     accountNumber: mask(a.accountNumber),
     accountName: a.accountName,
     isDefault: a.isDefault,
+    readyForPayout: Boolean(a.recipientCode),
 });
 const logger = new common_1.Logger("Paystack");
 function translate(error, userMessage) {
@@ -63,7 +64,7 @@ let PayoutAccountsService = class PayoutAccountsService {
             where: { userId },
         });
         if (existing >= MAX_ACCOUNT) {
-            throw new common_1.ConflictException(`You can save up to  ${MAX_ACCOUNT} payout accounts`);
+            throw new common_1.ConflictException(`You can save up to ${MAX_ACCOUNT} payout accounts`);
         }
         let resolved;
         try {
@@ -150,13 +151,28 @@ let PayoutAccountsService = class PayoutAccountsService {
             }
         }
         try {
+            await this.prisma.$transaction(async (tx) => {
+                await tx.payoutAccount.delete({ where: { id: account.id } });
+                if (account.isDefault) {
+                    const next = await tx.payoutAccount.findFirst({
+                        where: { userId },
+                        orderBy: { createdAt: "asc" },
+                    });
+                    if (next) {
+                        await tx.payoutAccount.update({
+                            where: { id: next.id },
+                            data: { isDefault: true },
+                        });
+                    }
+                }
+            });
         }
         catch (error) {
             if (error instanceof client_1.Prisma.PrismaClientKnownRequestError &&
-                error.code === "P2003") {
+                (error.code === "P2003" || error.code === "P2014")) {
                 throw new common_1.ConflictException("This account has payout history and cannot be deleted");
-                throw error;
             }
+            throw error;
         }
     }
 };

@@ -21,7 +21,7 @@ export class InstallmentsController {
   @ApiBearerAuth()
   @Post(":id/pay")
   @HttpCode(200)
-  @Throttle({ default: { limit: 10, ttl: 60_00 } })
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   pay(
     @CurrentUser() user: { id: string },
     @Param("id", ParseUUIDPipe) id: string

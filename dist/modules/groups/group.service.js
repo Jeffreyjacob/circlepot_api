@@ -69,7 +69,7 @@ let GroupService = class GroupService {
             throw error;
         }
         if (dto.lateFeeKobo > schedule.cycleAmountKobo) {
-            throw new common_1.BadRequestException("late free cannot be larger than on cycle payment");
+            throw new common_1.BadRequestException("Late fee cannot be larger than one cycle payment");
         }
         const group = await this.prisma.group.create({
             data: {
@@ -223,26 +223,24 @@ let GroupService = class GroupService {
             cycles: cycles.map((c) => {
                 const stats = new Map();
                 for (const i of c.installments) {
+                    const s = stats.get(i.membershipId) ?? {
+                        paid: 0,
+                        total: 0,
+                        paidKobo: 0,
+                        owedKobo: 0,
+                        overdue: false,
+                    };
+                    s.total += 1;
                     if (i.status === client_1.InstallmentStatus.PAID) {
-                        const s = stats.get(i.membershipId) ?? {
-                            paid: 0,
-                            total: 0,
-                            paidKobo: 0,
-                            owedKobo: 0,
-                            overdue: false,
-                        };
-                        s.total += 1;
-                        if (i.status === client_1.InstallmentStatus.PAID) {
-                            s.paid += 1;
-                            s.paidKobo += i.amountKobo;
-                        }
-                        else {
-                            s.owedKobo += i.amountKobo;
-                            if (i.status === client_1.InstallmentStatus.OVERDUE)
-                                s.overdue = true;
-                        }
-                        stats.set(i.membershipId, s);
+                        s.paid += 1;
+                        s.paidKobo += i.amountKobo;
                     }
+                    else {
+                        s.owedKobo += i.amountKobo;
+                        if (i.status === client_1.InstallmentStatus.OVERDUE)
+                            s.overdue = true;
+                    }
+                    stats.set(i.membershipId, s);
                 }
                 const collectedKobo = [...stats.values()].reduce((sum, s) => sum + s.paidKobo, 0);
                 const recipient = members.find((m) => m.payoutOrder === c.number);

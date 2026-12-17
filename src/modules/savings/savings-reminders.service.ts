@@ -81,7 +81,7 @@ export class SavingReminderService {
           dueAt: sd.dueAt.toISOString(),
           goal: sd.goal.name,
           amountKobo: sd.amountKobo,
-          url: `${this.config.getOrThrow<string>("FRONTEND_URL")}/goals/${sd.goal.id}`,
+          url: `${this.config.getOrThrow<string>("FRONTEND_URL")}/app/savings/${sd.goal.id}`,
         });
       } catch (error: any) {
         await this.prisma.savingsDeposit.update({
@@ -159,7 +159,7 @@ export class SavingReminderService {
           name: sd.goal.user.name,
           goal: sd.goal.name,
           amountKobo: sd.amountKobo,
-          url: `${this.config.getOrThrow<string>("FRONTEND_URL")}/goals/${sd.goal.id}`,
+          url: `${this.config.getOrThrow<string>("FRONTEND_URL")}/app/savings/${sd.goal.id}`,
         });
       } catch (error: any) {
         await this.prisma.savingsDeposit.update({

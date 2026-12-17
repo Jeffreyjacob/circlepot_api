@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  HttpCode,
   Param,
   ParseUUIDPipe,
   Post,
@@ -57,6 +58,7 @@ export class SavingController {
 
   @ApiBearerAuth()
   @Post(":id/deposits/:depositId/pay")
+  @HttpCode(200)
   initiate(
     @CurrentUser() user: { id: string },
     @Param("id", ParseUUIDPipe) id: string,
@@ -67,8 +69,15 @@ export class SavingController {
 
   @ApiBearerAuth()
   @Post(":reference/verify")
-  confirmReference(@Param() params: ReferenceParams) {
-    return this.savingPaymentService.confirmReference(params.reference);
+  @HttpCode(200)
+  confirmReference(
+    @CurrentUser() user: { id: string },
+    @Param() params: ReferenceParams
+  ) {
+    return this.savingPaymentService.confirmReference(
+      params.reference,
+      user.id
+    );
   }
 
   @ApiBearerAuth()

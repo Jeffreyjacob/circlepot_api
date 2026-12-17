@@ -498,7 +498,7 @@ export class CycleEngineService {
           group: inst.cycle.group.name,
           dueAt: inst.dueAt.toISOString(),
           amountKobo: inst.amountKobo,
-          url: `${this.config.getOrThrow<string>("FRONTEND_URL")}/groups/${inst.cycle.group.id}`,
+          url: `${this.config.getOrThrow<string>("FRONTEND_URL")}/app/circles/${inst.cycle.group.id}`,
         });
       } catch (error: any) {
         await this.prisma.installment.update({
@@ -585,7 +585,7 @@ export class CycleEngineService {
           group: inst.cycle.group.name,
           amountKobo: inst.amountKobo,
           lateFeeKobo: inst.lateFeeKobo,
-          url: `${this.config.getOrThrow<string>("FRONTEND_URL")}/groups/${inst.cycle.group.id}`,
+          url: `${this.config.getOrThrow<string>("FRONTEND_URL")}/app/circles/${inst.cycle.group.id}`,
         });
       } catch (error: any) {
         await this.prisma.installment.update({

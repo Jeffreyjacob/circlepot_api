@@ -31,7 +31,10 @@ export class PaymentConfirmationService {
     try {
       verified = await this.paystack.verifyTransaction(reference);
     } catch (error: any) {
-      if (error instanceof PaystackApiError && error.httpStatus === 404)
+      if (
+        error instanceof PaystackApiError &&
+        (error.httpStatus === 404 || error.httpStatus === 400)
+      )
         return "unknown_reference";
       throw error;
     }

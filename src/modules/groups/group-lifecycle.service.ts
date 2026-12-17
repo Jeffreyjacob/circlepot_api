@@ -120,7 +120,7 @@ export class GroupLifeCycleService {
       const group = await this.lockGroup(tx, groupId, hostId);
       if (group.status !== GroupStatus.OPEN) {
         throw new ConflictException(
-          "this group has already started or was a closed"
+          "This group has already started or was cancelled"
         );
       }
 

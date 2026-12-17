@@ -21,7 +21,7 @@ class AcceptInviteDto {
 exports.AcceptInviteDto = AcceptInviteDto;
 __decorate([
     (0, class_validator_1.IsBoolean)(),
-    (0, class_validator_1.Equals)(true, { message: "You must accept thr grouo rules" }),
+    (0, class_validator_1.Equals)(true, { message: "You must accept the group rules" }),
     __metadata("design:type", Boolean)
 ], AcceptInviteDto.prototype, "acceptRules", void 0);
 //# sourceMappingURL=accept-invite.dto.js.map

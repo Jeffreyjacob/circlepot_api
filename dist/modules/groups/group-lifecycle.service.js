@@ -92,7 +92,7 @@ let GroupLifeCycleService = class GroupLifeCycleService {
         return this.prisma.$transaction(async (tx) => {
             const group = await this.lockGroup(tx, groupId, hostId);
             if (group.status !== client_1.GroupStatus.OPEN) {
-                throw new common_1.ConflictException("this group has already started or was a closed");
+                throw new common_1.ConflictException("This group has already started or was cancelled");
             }
             const memebers = await tx.membership.findMany({
                 where: { groupId, status: client_1.MemberStatus.ACCEPTED },
