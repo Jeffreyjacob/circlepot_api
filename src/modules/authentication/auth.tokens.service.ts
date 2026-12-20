@@ -21,10 +21,15 @@ export class TokenService {
   ) {}
 
   async issueSession(userId: string, familyId: string = randomUUID()) {
-    const accessToken = await this.jwt.signAsync({
-      sub: userId,
-      sid: familyId,
-    });
+    const accessToken = await this.jwt.signAsync(
+      {
+        sub: userId,
+        sid: familyId,
+      },
+      {
+        expiresIn: this.config.getOrThrow<number>("JWT_ACCESS_TTL_SECONDS"),
+      }
+    );
     const { raw, hash } = generateToken(48);
     const days = this.config.getOrThrow<number>("REFRESH_TTL_DAYS");
     const refreshExpiresAt = new Date(Date.now() + days * DAY_MS);
@@ -33,7 +38,11 @@ export class TokenService {
       data: { userId, familyId, tokenHash: hash, expiresAt: refreshExpiresAt },
     });
 
-    return { accessToken, refreshToken: raw, refreshExpiresAt };
+    return {
+      accessToken,
+      refreshToken: raw,
+      refreshExpiresAt,
+    };
   }
 
   async rotate(rawToken: string) {
@@ -59,7 +68,7 @@ export class TokenService {
 
     if (claimed.count !== 1) throw new UnauthorizedException();
 
-    return this.issueSession(record.userId, record.familyId);
+    return await this.issueSession(record.userId, record.familyId);
   }
 
   async revokeByRawToken(rawToken: string) {
