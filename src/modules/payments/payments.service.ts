@@ -128,7 +128,7 @@ export class PaymentService {
         throw new ConflictException("This cycle has not started yet");
       }
 
-      const amountKobo = installment.amountKobo - installment.lateFeeKobo;
+      const amountKobo = installment.amountKobo + installment.lateFeeKobo;
       if (amountKobo <= 0) {
         throw new ConflictException("Nothing to pay on this installment");
       }
